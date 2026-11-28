@@ -2,47 +2,54 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Neon Markdown Card — custom card for Home Assistant</title>
-<meta name="description" content="Neon Markdown card for Home Assistant: client-side Jinja templates, full HTML/SVG/CSS body, neon header. HACS-ready.">
+<meta name="description" content="Neon Markdown card for Home Assistant: client-side Jinja templates, full HTML/SVG/CSS body, optional customisable neon header. HACS-ready.">
 <link rel="canonical" href="https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-markdown-card.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Neon Markdown Card — custom card for Home Assistant">
-<meta property="og:description" content="Neon Markdown card for Home Assistant: client-side Jinja templates, full HTML/SVG/CSS body, neon header. HACS-ready.">
+<meta property="og:description" content="Neon Markdown card for Home Assistant: client-side Jinja templates, full HTML/SVG/CSS body, optional customisable neon header. HACS-ready.">
 <meta property="og:url" content="https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-markdown-card.html">
 <meta property="og:site_name" content="Neon Cards for Home Assistant">
-<meta property="og:image" content="https://raw.githubusercontent.com/cerealkiller57540/neon-markdown-card/main/images/main.png">
-<meta name="twitter:image" content="https://raw.githubusercontent.com/cerealkiller57540/neon-markdown-card/main/images/main.png">
+<meta property="og:image" content="https://raw.githubusercontent.com/cerealkiller57540/neon-markdown-card/main/images/examples.png">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/cerealkiller57540/neon-markdown-card/main/images/examples.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Neon Markdown Card", "description": "Neon Markdown card for Home Assistant: client-side Jinja templates, full HTML/SVG/CSS body, neon header. HACS-ready.", "codeRepository": "https://github.com/cerealkiller57540/neon-markdown-card", "url": "https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-markdown-card.html", "author": {"@type": "Person", "name": "cerealkiller57540", "url": "https://github.com/cerealkiller57540"}, "dateModified": "2026-11-14", "keywords": "custom-card, cyberpunk, dashboard, hacs, home-assistant, jinja, lovelace, markdown, neon, svg, template", "image": "https://raw.githubusercontent.com/cerealkiller57540/neon-markdown-card/main/images/main.png", "softwareVersion": "4.17.0"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Neon Markdown Card", "description": "Neon Markdown card for Home Assistant: client-side Jinja templates, full HTML/SVG/CSS body, optional customisable neon header. HACS-ready.", "codeRepository": "https://github.com/cerealkiller57540/neon-markdown-card", "url": "https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-markdown-card.html", "author": {"@type": "Person", "name": "cerealkiller57540", "url": "https://github.com/cerealkiller57540"}, "dateModified": "2026-11-28", "keywords": "custom-card, cyberpunk, dashboard, hacs, home-assistant, jinja, lovelace, markdown, neon, svg, template", "image": "https://raw.githubusercontent.com/cerealkiller57540/neon-markdown-card/main/images/examples.png", "softwareVersion": "5.0.1"}</script>
 <link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
 <nav class="crumbs"><a href="../index.html">Neon Cards for Home Assistant</a> › Dashboard cards</nav>
 <header class="page-head"><h1 class="banner"><img src="https://raw.githubusercontent.com/cerealkiller57540/neon-markdown-card/main/images/logo.png" alt="Neon Markdown Card"></h1>
-<p class="lead">Neon Markdown card for Home Assistant: client-side Jinja templates, full HTML/SVG/CSS body, neon header. HACS-ready.</p>
-<p class="facts"><a href="https://github.com/cerealkiller57540/neon-markdown-card/releases/latest">v4.17.0</a> · Home Assistant 2024.1+</p>
+<p class="lead">Neon Markdown card for Home Assistant: client-side Jinja templates, full HTML/SVG/CSS body, optional customisable neon header. HACS-ready.</p>
+<p class="facts"><a href="https://github.com/cerealkiller57540/neon-markdown-card/releases/latest">v5.0.1</a> · Home Assistant 2024.1+</p>
 <div class="actions"><a class="btn" href="https://github.com/cerealkiller57540/neon-markdown-card">View on GitHub</a><a class="my-badge" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=cerealkiller57540&amp;repository=neon-markdown-card&amp;category=plugin"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open Marketplace repository on My Home Assistant"></a></div></header>
 <p class="intro">A Markdown card whose templates run in your browser instead of on the Home Assistant server, with full HTML, SVG and CSS allowed in the body. That means loops, macros, sparklines from the recorder history and animations, without writing template sensors for each panel. Pick it when the built-in Markdown card is too limited and you would otherwise build a custom card for every small panel.</p>
 <main class="markdown-body">
 <div align="center">
 
-<p><strong>A Markdown card for Home Assistant that renders full HTML, SVG and CSS from Jinja templates in the browser, under a neon header.</strong></p>
+<p><strong>A Markdown card for Home Assistant that renders full HTML, SVG and CSS from Jinja templates in the browser, with an optional, fully customisable neon header.</strong></p>
 
 
-<a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/neon-markdown-card/main/images/main.png"><img src="https://raw.githubusercontent.com/cerealkiller57540/neon-markdown-card/main/images/main.png" alt="Seven dashboards built with Neon Markdown Card: a PC monitor, a network uplink panel, a world threat map, a solar farm, network ports and a weather station" width="900" style="max-width: 100%;" loading="lazy"></a>
-<a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/neon-markdown-card/main/images/live.webp"><img src="https://raw.githubusercontent.com/cerealkiller57540/neon-markdown-card/main/images/live.webp" alt="The PC monitor panel, live: CPU ring, GPU fan, power feed, liquid loop and core matrix animating" width="380" style="max-width: 100%;" loading="lazy"></a>
-<a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/neon-markdown-card/main/images/live-dns.webp"><img src="https://raw.githubusercontent.com/cerealkiller57540/neon-markdown-card/main/images/live-dns.webp" alt="A DNS filter panel, live: two resolvers with query rings, a packet flow animation and block rate" width="380" style="max-width: 100%;" loading="lazy"></a>
+<a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/neon-markdown-card/main/images/examples.png"><img src="https://raw.githubusercontent.com/cerealkiller57540/neon-markdown-card/main/images/examples.png" alt="Six Neon Markdown Cards on a dark theme: weather, lights, energy, a thermostat, home security and batteries, with a neon header, a plain header or no header" width="900" style="max-width: 100%;" loading="lazy"></a>
 </div>
-<p>Every panel above is <strong>one <code>neon-markdown-card</code></strong>: no other custom card, no template sensor written for it. The body is HTML (or Markdown) with Jinja-style templates, evaluated in the browser against the live states: <code>{% for %}</code> over an attribute list, <code>{% set %}</code>, macros, filters, SVG sparklines from the recorder history, <code>&lt;style&gt;</code> blocks with <code>@container</code> queries and keyframe animations. The header on top is a neon title with glow, gradient, flicker and CRT scanline.</p>
-<p><em>These screenshots are examples of what the templates can do, taken from the author's dashboard (French labels, real data, Neo Tokyo theme). The card ships the engine and the header, not these layouts: you write the body.</em></p>
+<p>Every panel above is <strong>one <code>neon-markdown-card</code></strong>: no other custom card, no template sensor written for it. The body is HTML (or Markdown) with Jinja-style templates, evaluated in the browser against the live states: <code>{% for %}</code> over an attribute list, <code>{% set %}</code>, macros, filters, SVG sparklines from the recorder history, <code>&lt;style&gt;</code> blocks with <code>@container</code> queries and keyframe animations. The header on top is optional: a neon title whose icon, colours, glow, gradient, flicker and CRT scanline are all yours to set, a plain title, or no header at all.</p>
+<p><em>Weather, Energy and Batteries use a neon header, Lights and Living room a plain one, the security panel has none (<code>mode: body</code>). The YAML of each card is in <a href="https://github.com/cerealkiller57540/neon-markdown-card/tree/main/examples/"><code>examples/</code></a>: copy it and replace the entity ids with yours. The card ships the engine and the header, not these layouts: you write the body.</em></p>
 <div class="markdown-heading"><h2 class="heading-element">✨ Features</h2><span id="-features"></span></div>
 <ul>
 <li><strong>Client-side template engine</strong>: <code>set</code>, <code>if / elif / else</code>, <code>for</code> (with <code>loop.*</code> and <code>else</code>), <code>macro</code> (with keyword arguments and <code>{% call %}</code> / <code>caller()</code>), <code>range()</code>, <code>now()</code>, <code>states()</code>, <code>state_attr()</code>, <code>states.domain.entity.attribute</code>, <code>as_timestamp()</code>, ternaries, <code>~</code> concatenation, Python slicing (<code>items[:3]</code>, <code>text[-2:]</code>), and about thirty filters (<code>round</code>, <code>int</code>, <code>default</code>, <code>sort</code>, <code>map</code>, <code>selectattr</code>, <code>sum</code>, <code>clamp</code>, <code>format</code>, <code>zfill</code>, <code>thousands</code>, <code>indent</code>, <code>slice</code>…). No round-trip to the server: the card only re-renders when one of the entities it reads changes.</li>
+<li><strong>Escaped by default</strong>: <code>{{ expression }}</code> prints text. A state, an attribute or a variable that contains <code>&lt;b&gt;</code> shows <code>&lt;b&gt;</code>, it does not become markup. HTML you build on purpose goes through <code>|safe</code> or a macro (see <a href="#upgrading-to-50">Upgrading to 5.0</a>).</li>
 <li><strong>Full HTML and SVG body</strong>, sanitised: layout tags, tables, images from <code>/local</code>, inline SVG, <code>&lt;style&gt;</code> blocks scoped to the card (classes, <code>@container</code>, <code>@media</code>, gradients, <code>clip-path</code>, <code>mask</code>, animations). Scripts, event handlers, external URLs and <code>javascript:</code> links are removed.</li>
 <li><strong>History sparklines</strong>: declare <code>history: [{entity, hours}]</code> and draw <code>hist['sensor.x'].pts</code> straight into an SVG <code>&lt;polyline&gt;</code>.</li>
 <li><strong><code>data-entity="sensor.x"</code></strong> on any element opens the native more-info dialog on tap.</li>
-<li><strong>Neon header</strong>, the same as <a href="https://github.com/cerealkiller57540/Home-Assistant-Neon-Cards">neon-header-card</a>: icon, glow, two-colour gradient, flicker, scanline, hover glitch. Use <code>mode: title</code>, <code>body</code> or <code>both</code>.</li>
+<li><strong><code>data-toggle="light.x"</code></strong> toggles an entity on tap; <strong><code>data-step="input_number.x|-0.5"</code></strong> changes a <code>number</code> / <code>input_number</code> by the given delta (kept within its min and max). Only entity ids written literally in the body are obeyed: an id that comes from a state or an attribute is ignored.</li>
+<li><strong>Optional neon header</strong>, the same as <a href="https://github.com/cerealkiller57540/Home-Assistant-Neon-Cards">neon-header-card</a>: icon, glow, two-colour gradient, flicker, scanline, hover glitch, font, each one configurable. Use <code>mode: both</code> (header and body), <code>title</code> (header only) or <code>body</code> (no header).</li>
 <li><strong>25 ready-made keyframes</strong> (<code>nmc-flicker</code>, <code>nmc-scan-scroll</code>, <code>nmc-ring-spin</code>, <code>nmc-data-flow</code>, <code>nmc-pulse-travel</code>, <code>nmc-dash-crawl</code>…) to use in inline <code>animation:</code>.</li>
 <li><strong>Visual editor</strong> for the header and frame; the body is edited as text.</li>
 <li><code>debug: true</code> prints template errors under the body. Guard rails cap output size, loop iterations and nesting depth, so a broken template cannot freeze the dashboard.</li>
 </ul>
+<div class="markdown-heading"><h2 class="heading-element">🖼️ Advanced examples</h2><span id="️-advanced-examples"></span></div>
+<div align="center">
+<a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/neon-markdown-card/main/images/main.png"><img src="https://raw.githubusercontent.com/cerealkiller57540/neon-markdown-card/main/images/main.png" alt="Seven dashboards built with Neon Markdown Card: a PC monitor, a network uplink panel, a world threat map, a solar farm, network ports and a weather station" width="900" style="max-width: 100%;" loading="lazy"></a>
+<a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/neon-markdown-card/main/images/live.webp"><img src="https://raw.githubusercontent.com/cerealkiller57540/neon-markdown-card/main/images/live.webp" alt="The PC monitor panel, live: CPU ring, GPU fan, power feed, liquid loop and core matrix animating" width="380" style="max-width: 100%;" loading="lazy"></a>
+<a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/neon-markdown-card/main/images/live-dns.webp"><img src="https://raw.githubusercontent.com/cerealkiller57540/neon-markdown-card/main/images/live-dns.webp" alt="A DNS filter panel, live: two resolvers with query rings, a packet flow animation and block rate" width="380" style="max-width: 100%;" loading="lazy"></a>
+</div>
+<p><em>Taken from the author's dashboard (French labels, real data, Neo Tokyo theme, glass background). Each panel is still one <code>neon-markdown-card</code>.</em></p>
 <div class="markdown-heading"><h2 class="heading-element">📦 Installation</h2><span id="-installation"></span></div>
 <div class="markdown-heading"><h3 class="heading-element">HACS (recommended)</h3><span id="hacs-recommended"></span></div>
 <ol>
@@ -176,7 +183,7 @@ body:
 <tr>
 <td><code>font_family</code> / <code>font_size</code> / <code>font_weight</code> / <code>letter_spacing</code></td>
 <td>theme</td>
-<td>Font (Orbitron, Rajdhani… load automatically from Google Fonts)</td>
+<td>Font (Orbitron, Rajdhani… a name you set here is loaded from Google Fonts)</td>
 </tr>
 <tr>
 <td><code>uppercase</code> / <code>italic</code></td>
@@ -271,7 +278,26 @@ body:
 </table>
 <div class="markdown-heading"><h2 class="heading-element">❓ FAQ</h2><span id="-faq"></span></div>
 <p><strong>Is this the same Jinja as Home Assistant?</strong> No. It is a separate engine that runs in your browser and covers the common subset listed above. A template that works in the HA developer tools may need small changes (no <code>|</code> inside a composed arithmetic expression: use <code>floor()</code> instead of <code>|int</code> there). Turn on <code>debug: true</code> to see what fails.</p>
+<p><strong>Can an AI write the card for me?</strong> Yes, but assistants write Home Assistant Jinja, which this engine does not fully follow. Paste <a href="https://github.com/cerealkiller57540/neon-markdown-card/blob/main/AI_PROMPT.md"><code>AI_PROMPT.md</code></a> into the chat first: it lists what the engine supports and the traps to avoid, each one tested on the engine.</p>
+<p><a id="upgrading-to-50"></a><strong>I upgraded to 5.0 and my HTML shows as text.</strong> Since 5.0, <code>{{ }}</code> escapes its value, like Jinja with autoescape on. Markup written in the body itself is untouched; only markup built inside an expression is affected. Two ways to keep it:</p>
+<div class="highlight highlight-text-html-django notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="{# 4.x: the &lt;b&gt; came out bold. 5.0: it shows as text #}
+{{ &#x27;&lt;b&gt;&#x27; ~ states(&#x27;sensor.x&#x27;) ~ &#x27;&lt;/b&gt;&#x27; }}
+
+{# 5.0: write the tags in the body, keep the value in {{ }} #}
+&lt;b&gt;{{ states(&#x27;sensor.x&#x27;) }}&lt;/b&gt;
+
+{# 5.0: or mark a string you built yourself as safe #}
+{% set badge = &#x27;&lt;b&gt;&#x27; ~ states(&#x27;sensor.x&#x27;) ~ &#x27;&lt;/b&gt;&#x27; %}{{ badge | safe }}"><pre><span class="pl-c">{# 4.x: the &lt;b&gt; came out bold. 5.0: it shows as text #}</span>
+{{ '&lt;b&gt;' ~ states('sensor.x') ~ '&lt;/b&gt;' }}
+
+<span class="pl-c">{# 5.0: write the tags in the body, keep the value in {{ }} #}</span>
+&lt;<span class="pl-ent">b</span>&gt;{{ states('sensor.x') }}&lt;/<span class="pl-ent">b</span>&gt;
+
+<span class="pl-c">{# 5.0: or mark a string you built yourself as safe #}</span>
+<span class="pl-e">{%</span> <span class="pl-s">set</span> <span class="pl-s">badge</span> = <span class="pl-s">'&lt;b&gt;'</span> ~ <span class="pl-s">states</span>(<span class="pl-s">'sensor.x'</span>) ~ <span class="pl-s">'&lt;/b&gt;'</span> <span class="pl-e">%}</span>{{ badge | safe }}</pre></div>
+<p>The output of a macro stays HTML, and the <code>{{ }}</code> inside the macro are escaped, so <code>{{ tuile(...) }}</code> works as before. Never put <code>|safe</code> on a value that comes straight from an entity: that is the case the escaping protects against.</p>
 <p><strong>Why are some of my tags or styles gone?</strong> The body is sanitised. Scripts, <code>on*</code> attributes, external images, <code>@import</code>, external fonts and non-local <code>url()</code> are stripped on purpose.</p>
+<p><strong>Does the card contact Google Fonts?</strong> Not by default. Text inherits your theme font and no request leaves your Home Assistant. Only if you set a font name in <code>font_family</code> (header, body or whole card) does the card load that family from <code>fonts.googleapis.com</code>. Leave it empty to keep everything local: any name you enter, even a font already on your device, is requested from Google.</p>
 <p><strong>Can several cards share a macro?</strong> Four macros ship with the engine (<code>fmt_eta</code>, <code>tuile</code>, <code>spark</code>, <code>hp_style</code>). Your own macros live in each card's body.</p>
 <p><strong>Which languages are supported?</strong> English and French. The editor and the card texts follow your Home Assistant language: French if it is French, English otherwise. Reload the page after changing the language. Every option can also be set in YAML.</p>
 <p><strong>Which theme is in the screenshots?</strong> Neo Tokyo, the author's own dark theme (not published). The card works with any theme.</p>
@@ -298,5 +324,5 @@ body:
 <div class="markdown-heading"><h2 class="heading-element">📄 License</h2><span id="-license"></span></div>
 <p><a href="https://github.com/cerealkiller57540/neon-markdown-card/tree/main/LICENSE">MIT License</a></p>
 </main>
-<footer>Source and issues: <a href="https://github.com/cerealkiller57540/neon-markdown-card">cerealkiller57540/neon-markdown-card</a> · Updated 2026-11-14 · <a href="../index.html">All projects</a> · <a href="../compatibility.html">Compatibility</a></footer>
+<footer>Source and issues: <a href="https://github.com/cerealkiller57540/neon-markdown-card">cerealkiller57540/neon-markdown-card</a> · Updated 2026-11-28 · <a href="../index.html">All projects</a> · <a href="../compatibility.html">Compatibility</a></footer>
 </div></body></html>

@@ -12,12 +12,12 @@
 <meta property="og:image" content="https://raw.githubusercontent.com/cerealkiller57540/linux-terminal-card/main/images/main.png">
 <meta name="twitter:image" content="https://raw.githubusercontent.com/cerealkiller57540/linux-terminal-card/main/images/main.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Linux Terminal Card", "description": "Sci-fi CRT terminal card for Home Assistant: CPU, GPU, RAM, temperature, battery, network and updates of a Linux PC, rendered by a WebGL shader (CSS fallback), with a ghost cat.", "codeRepository": "https://github.com/cerealkiller57540/linux-terminal-card", "url": "https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/linux-terminal-card.html", "author": {"@type": "Person", "name": "cerealkiller57540", "url": "https://github.com/cerealkiller57540"}, "dateModified": "2026-11-05", "keywords": "crt, custom-card, cyberpunk, dashboard, hacs, home-assistant, linux, lovelace, neon, terminal, webgl", "image": "https://raw.githubusercontent.com/cerealkiller57540/linux-terminal-card/main/images/main.png", "softwareVersion": "1.14.3"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Linux Terminal Card", "description": "Sci-fi CRT terminal card for Home Assistant: CPU, GPU, RAM, temperature, battery, network and updates of a Linux PC, rendered by a WebGL shader (CSS fallback), with a ghost cat.", "codeRepository": "https://github.com/cerealkiller57540/linux-terminal-card", "url": "https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/linux-terminal-card.html", "author": {"@type": "Person", "name": "cerealkiller57540", "url": "https://github.com/cerealkiller57540"}, "dateModified": "2026-11-22", "keywords": "crt, custom-card, cyberpunk, dashboard, hacs, home-assistant, linux, lovelace, neon, terminal, webgl", "image": "https://raw.githubusercontent.com/cerealkiller57540/linux-terminal-card/main/images/main.png", "softwareVersion": "1.15.0"}</script>
 <link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
 <nav class="crumbs"><a href="../index.html">Neon Cards for Home Assistant</a> › Dashboard cards</nav>
 <header class="page-head"><h1 class="banner"><img src="https://raw.githubusercontent.com/cerealkiller57540/linux-terminal-card/main/images/logo.png" alt="Linux Terminal Card"></h1>
 <p class="lead">Sci-fi CRT terminal card for Home Assistant: CPU, GPU, RAM, temperature, battery, network and updates of a Linux PC, rendered by a WebGL shader (CSS fallback), with a ghost cat.</p>
-<p class="facts"><a href="https://github.com/cerealkiller57540/linux-terminal-card/releases/latest">v1.14.3</a> · Home Assistant 2024.1+</p>
+<p class="facts"><a href="https://github.com/cerealkiller57540/linux-terminal-card/releases/latest">v1.15.0</a> · Home Assistant 2024.1+</p>
 <div class="actions"><a class="btn" href="https://github.com/cerealkiller57540/linux-terminal-card">View on GitHub</a><a class="my-badge" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=cerealkiller57540&amp;repository=linux-terminal-card&amp;category=plugin"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open Marketplace repository on My Home Assistant"></a></div></header>
 <p class="intro">A system monitor for a Linux PC, shown as a shell session on an old CRT tube. CPU, RAM, temperature, battery, network and pending updates each get a bar, and warnings escalate from amber to a red banner. Pick it to keep an eye on a server, a laptop or a home lab machine from Home Assistant, with alerts you will actually notice.</p>
 <main class="markdown-body">
@@ -169,6 +169,10 @@ disk_hot: 95"><pre><span class="pl-ent">disk_entity</span>: <span class="pl-s">s
 <td><code>net_rx_entity</code> / <code>net_tx_entity</code></td>
 <td>Network speed, in Mbit/s</td>
 </tr>
+<tr>
+<td><code>power_entity</code> / <code>reboot_button_entity</code></td>
+<td>Optional header buttons: a <code>switch</code> to power the machine on/off (e.g. Wake-on-LAN) and a <code>button</code> to restart it. Each acts on a double tap; with either set, the status dot is replaced by the buttons</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Thresholds</strong> (a bar goes amber at <code>warn</code>, red at <code>hot</code>)</p>
@@ -258,6 +262,16 @@ disk_hot: 95"><pre><span class="pl-ent">disk_entity</span>: <span class="pl-s">s
 <td><code>col_frame</code></td>
 <td>theme accent</td>
 <td>Colour of the thin frame around the screen (<em>WebGL</em>)</td>
+</tr>
+<tr>
+<td><code>pwrbtn_icon_size</code> / <code>pwrbtn_gap</code> / <code>pwrbtn_hit_size</code></td>
+<td><code>18</code> / <code>6</code> / <code>36</code></td>
+<td>Header buttons: icon size, spacing and tap area, in px (<em>WebGL</em>)</td>
+</tr>
+<tr>
+<td><code>pwrbtn_glow_on</code> / <code>pwrbtn_glow_reboot</code></td>
+<td><code>13</code> / <code>13</code></td>
+<td>Glow of the power and restart buttons, in px (<em>WebGL</em>)</td>
 </tr>
 <tr>
 <td><code>screen_bg</code> / <code>color_bg</code></td>
@@ -404,5 +418,5 @@ disk_hot: 95"><pre><span class="pl-ent">disk_entity</span>: <span class="pl-s">s
 <div class="markdown-heading"><h2 class="heading-element">📄 License</h2><span id="-license"></span></div>
 <p><a href="https://github.com/cerealkiller57540/linux-terminal-card/tree/main/LICENSE">MIT License</a></p>
 </main>
-<footer>Source and issues: <a href="https://github.com/cerealkiller57540/linux-terminal-card">cerealkiller57540/linux-terminal-card</a> · Updated 2026-11-05 · <a href="../index.html">All projects</a> · <a href="../compatibility.html">Compatibility</a></footer>
+<footer>Source and issues: <a href="https://github.com/cerealkiller57540/linux-terminal-card">cerealkiller57540/linux-terminal-card</a> · Updated 2026-11-22 · <a href="../index.html">All projects</a> · <a href="../compatibility.html">Compatibility</a></footer>
 </div></body></html>
