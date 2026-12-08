@@ -12,12 +12,12 @@
 <meta property="og:image" content="https://raw.githubusercontent.com/cerealkiller57540/neon-media-card/main/images/home.png">
 <meta name="twitter:image" content="https://raw.githubusercontent.com/cerealkiller57540/neon-media-card/main/images/home.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Neon Media Card", "description": "Neon music player card for Home Assistant: your local music library, DLNA and Spotify behind a car-stereo faceplate, with a 10-band equalizer, live spectrum and shared playlists. HACS.", "codeRepository": "https://github.com/cerealkiller57540/neon-media-card", "url": "https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-media-card.html", "author": {"@type": "Person", "name": "cerealkiller57540", "url": "https://github.com/cerealkiller57540"}, "dateModified": "2026-11-22", "keywords": "audio-player, custom-card, dashboard, dlna, equalizer, hacs, home-assistant, lovelace, media-player, music, music-player, neon, sonos, spotify, webgl", "image": "https://raw.githubusercontent.com/cerealkiller57540/neon-media-card/main/images/home.png", "softwareVersion": "0.18.1"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Neon Media Card", "description": "Neon music player card for Home Assistant: your local music library, DLNA and Spotify behind a car-stereo faceplate, with a 10-band equalizer, live spectrum and shared playlists. HACS.", "codeRepository": "https://github.com/cerealkiller57540/neon-media-card", "url": "https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-media-card.html", "author": {"@type": "Person", "name": "cerealkiller57540", "url": "https://github.com/cerealkiller57540"}, "dateModified": "2026-12-05", "keywords": "audio-player, custom-card, dashboard, dlna, equalizer, hacs, home-assistant, lovelace, media-player, music, music-player, neon, sonos, spotify, webgl", "image": "https://raw.githubusercontent.com/cerealkiller57540/neon-media-card/main/images/home.png", "softwareVersion": "0.19.2"}</script>
 <link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
 <nav class="crumbs"><a href="../index.html">Neon Cards for Home Assistant</a> › Dashboard cards</nav>
 <header class="page-head"><h1>Neon Media Card</h1>
 <p class="lead">Neon music player card for Home Assistant: your local music library, DLNA and Spotify behind a car-stereo faceplate, with a 10-band equalizer, live spectrum and shared playlists. HACS.</p>
-<p class="facts"><a href="https://github.com/cerealkiller57540/neon-media-card/releases/latest">v0.18.1</a> · Home Assistant 2024.1+</p>
+<p class="facts"><a href="https://github.com/cerealkiller57540/neon-media-card/releases/latest">v0.19.2</a> · Home Assistant 2024.1+</p>
 <div class="actions"><a class="btn" href="https://github.com/cerealkiller57540/neon-media-card">View on GitHub</a><a class="my-badge" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=cerealkiller57540&amp;repository=neon-media-card&amp;category=plugin"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open Marketplace repository on My Home Assistant"></a></div></header>
 <p class="intro">A music player for your Home Assistant dashboard, built like a double-DIN car stereo. It plays your local music library from the /media folder, a DLNA server and Spotify from one card, right in the browser, so the 10-band equalizer, the live spectrum and the crossfade work on the real sound. Search tens of thousands of tracks, keep playlists shared by every device, and hand playback to Sonos or any media_player when you want it on a speaker. Pick it for a wall tablet or a kitchen screen that should play music without opening another app.</p>
 <main class="markdown-body">
@@ -37,6 +37,10 @@
   <a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/neon-media-card/main/images/spotify.png"><img src="https://raw.githubusercontent.com/cerealkiller57540/neon-media-card/main/images/spotify.png" alt="Spotify library with the album of the day" width="400" style="max-width: 100%;" loading="lazy"></a>
   <a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/neon-media-card/main/images/settings.png"><img src="https://raw.githubusercontent.com/cerealkiller57540/neon-media-card/main/images/settings.png" alt="Per-device settings: faceplate, palette, hues" width="400" style="max-width: 100%;" loading="lazy"></a>
 </p>
+<p>
+  <a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/neon-media-card/main/images/visualizer.webp"><img src="https://raw.githubusercontent.com/cerealkiller57540/neon-media-card/main/images/visualizer.webp" alt="The visualizer inside the card screen: a neon corridor whose buildings are the spectrum bands, with the cover glowing in the middle" width="720" style="max-width: 100%;" loading="lazy"></a>
+  <br><em>Tap the cover: the visualizer opens inside the screen, and the ⛶ button takes it full screen.</em>
+</p>
 <p><em>The screenshots show the French interface. The card follows your Home Assistant language: French or English.</em></p>
 <div class="markdown-heading"><h2 class="heading-element">✨ Features</h2><span id="-features"></span></div>
 <ul>
@@ -50,7 +54,8 @@
 <li><strong>Web radio</strong>: favourites, search, and browsing by country, genre and language, most listened first, through the public <a href="https://www.radio-browser.info" rel="nofollow">Radio Browser</a> directory. A live stream has no seek bar and no crossfade, and reconnects by itself after a drop. The favourites start with four Radio France stations; the star adds or removes a station.</li>
 <li><strong>Outputs</strong>: this browser (with the audio output device on Chrome and Edge), or any <code>media_player</code>. Players with their own queue (Sonos) get the next tracks in advance and keep playing with the card closed; the others are fed track by track.</li>
 <li><strong>Four faceplates</strong> (graphite, anthracite, silver, black), ten colour palettes or your Home Assistant theme colours, two blended hues, glow, glass and text size.</li>
-<li><strong>Living screen</strong>: the aurora follows the bass of the music played in the browser, the screen collapses like a CRT tube on power off, the volume knob turns with its ring, covers cross-fade, a tap on the cover shows it full screen, and a live radio stream gets a sweeping progress bar. Everything calms down with the system's reduced-motion setting.</li>
+<li><strong>Living screen</strong>: the aurora follows the bass of the music played in the browser, the screen collapses like a CRT tube on power off, the volume knob turns with its ring, covers cross-fade, and a live radio stream gets a sweeping progress bar. Everything calms down with the system's reduced-motion setting.</li>
+<li><strong>Visualizer</strong>: a tap on the cover opens a neon corridor inside the screen. Its buildings are the spectrum bands (bass in front, treble at the far end), streams of particles on the ground speed up on the bass, and the cover glows in the middle with the track title. The ⛶ button takes it full screen; a tap or Escape closes it. It needs WebGL2 (without it, the cover is simply enlarged). The real spectrum drives it for music played in the browser; Spotify and speakers get a calm drift, never a fake beat.</li>
 <li><strong>Per-device settings</strong>: the Settings page stores its choices in the browser, so the wall tablet and the phone can each have their own look over the same card.</li>
 <li><strong>Hardware media keys</strong> and the lock-screen controls (Media Session).</li>
 <li><strong>Visual editor</strong>, with no YAML needed. English and French.</li>
@@ -209,6 +214,36 @@ outputs:                                     # optional: players offered on the 
 <td>Crossfade between tracks, in seconds (<code>0</code> = cut)</td>
 </tr>
 <tr>
+<td><code>visu_open</code></td>
+<td>string</td>
+<td><code>screen</code></td>
+<td>What a tap on the cover opens: <code>screen</code> (the visualizer inside the card, ⛶ for full screen) or <code>full</code> (straight to full screen)</td>
+</tr>
+<tr>
+<td><code>visu_cover</code></td>
+<td>number</td>
+<td><code>0.32</code></td>
+<td>Visualizer: cover size, as a fraction of the screen height (0.12–0.7)</td>
+</tr>
+<tr>
+<td><code>visu_gain</code></td>
+<td>number</td>
+<td><code>0.5</code></td>
+<td>Visualizer: spectrum sensitivity (0.3–3)</td>
+</tr>
+<tr>
+<td><code>visu_bloom</code>, <code>visu_trail</code></td>
+<td>number</td>
+<td><code>0.55</code>, <code>0.6</code></td>
+<td>Visualizer: bloom strength (0–2) and trail persistence (0–0.95)</td>
+</tr>
+<tr>
+<td><code>visu_scale</code></td>
+<td>number</td>
+<td><code>0.7</code></td>
+<td>Visualizer: render resolution, as a fraction of the screen's (0.35–1). Lower it if a tablet runs warm</td>
+</tr>
+<tr>
 <td><code>eq_curve_glow</code>, <code>eq_fill</code>, <code>eq_spec</code>, <code>eq_thumb</code>, <code>eq_q</code></td>
 <td>number</td>
 <td><code>1.0</code>, <code>0.18</code>, <code>0.55</code>, <code>1.0</code>, <code>1.4</code></td>
@@ -281,5 +316,5 @@ outputs:                                     # optional: players offered on the 
 <div class="markdown-heading"><h2 class="heading-element">📄 License</h2><span id="-license"></span></div>
 <p><a href="https://github.com/cerealkiller57540/neon-media-card/tree/main/LICENSE">MIT License</a></p>
 </main>
-<footer>Source and issues: <a href="https://github.com/cerealkiller57540/neon-media-card">cerealkiller57540/neon-media-card</a> · Updated 2026-11-22 · <a href="../index.html">All projects</a> · <a href="../compatibility.html">Compatibility</a></footer>
+<footer>Source and issues: <a href="https://github.com/cerealkiller57540/neon-media-card">cerealkiller57540/neon-media-card</a> · Updated 2026-12-05 · <a href="../index.html">All projects</a> · <a href="../compatibility.html">Compatibility</a></footer>
 </div></body></html>

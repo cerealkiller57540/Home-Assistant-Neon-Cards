@@ -11,10 +11,12 @@ https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-markdow
 https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-media-card.html
 https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-entities-card.html
 https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-header-card-v2.html
+https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-calendar-card.html
 https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-theme-snippets.html
 https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/livebox-extended.html
 https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/liveboxtv_ng.html
 https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/bticino-easykit-reclaim.html
 https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/tuya-localkey-frida.html
 https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/ShakeWSUS.html
+https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/Fix-SxsAssemblyMissing.html
 https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/i7-12700K-tuning-guide.html

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fix-SxsAssemblyMissing — PowerShell script to fix ERROR_SXS_ASSEMBLY_MISSING (0x80073</title>
+<meta name="description" content="PowerShell script to fix ERROR_SXS_ASSEMBLY_MISSING (0x80073701) on Windows feature and update installs: finds the broken CBS packages in the logs and marks them absent">
+<link rel="canonical" href="https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/Fix-SxsAssemblyMissing.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fix-SxsAssemblyMissing — PowerShell script to fix ERROR_SXS_ASSEMBLY_MISSING (0x80073">
+<meta property="og:description" content="PowerShell script to fix ERROR_SXS_ASSEMBLY_MISSING (0x80073701) on Windows feature and update installs: finds the broken CBS packages in the logs and marks them absent">
+<meta property="og:url" content="https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/Fix-SxsAssemblyMissing.html">
+<meta property="og:site_name" content="Neon Cards for Home Assistant">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Fix-SxsAssemblyMissing", "description": "PowerShell script to fix ERROR_SXS_ASSEMBLY_MISSING (0x80073701) on Windows feature and update installs: finds the broken CBS packages in the logs and marks them absent", "codeRepository": "https://github.com/cerealkiller57540/Fix-SxsAssemblyMissing", "url": "https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/Fix-SxsAssemblyMissing.html", "author": {"@type": "Person", "name": "cerealkiller57540", "url": "https://github.com/cerealkiller57540"}, "dateModified": "2026-12-08", "keywords": "0x80073701, cbs, dism, powershell, sxs, windows, windows-server, windows-update"}</script>
+<link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<nav class="crumbs"><a href="../index.html">Neon Cards for Home Assistant</a> › Other projects</nav>
+<header class="page-head"><h1>Fix-SxsAssemblyMissing</h1>
+<p class="lead">PowerShell script to fix ERROR_SXS_ASSEMBLY_MISSING (0x80073701) on Windows feature and update installs: finds the broken CBS packages in the logs and marks them absent</p>
+<div class="actions"><a class="btn" href="https://github.com/cerealkiller57540/Fix-SxsAssemblyMissing">View on GitHub</a></div></header>
+<p class="intro">For Windows administrators: a PowerShell script for error 0x80073701 (ERROR_SXS_ASSEMBLY_MISSING), when a Windows feature or a cumulative update refuses to install. It finds the broken servicing packages in the CBS logs and marks them absent so the installation can go through. It only lists them until you switch off its dry-run mode.</p>
+<main class="markdown-body">
+<div class="markdown-heading"><h2 class="heading-element">Fix-SxsAssemblyMissing</h2><span id="fix-sxsassemblymissing"></span></div>
+<p>PowerShell script that fixes <strong>ERROR_SXS_ASSEMBLY_MISSING</strong> (<code>0x80073701</code>) when installing a Windows
+feature or a cumulative update. It reads the CBS logs, finds the packages whose manifests are
+missing, and marks them as absent (<code>CurrentState = 0</code>) in the Component Based Servicing registry, so
+the servicing stack stops trying to reach them.</p>
+<blockquote>
+<p><strong>Warning</strong> - this changes protected registry keys under
+<code>HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\Packages</code>.
+It runs in <strong>dry-run mode by default</strong>: read the list it prints before applying anything.
+Create a restore point or a backup first. Provided as-is, without warranty (see <a href="https://github.com/cerealkiller57540/Fix-SxsAssemblyMissing/tree/main/LICENSE">LICENSE</a>).</p>
+</blockquote>
+<div class="markdown-heading"><h2 class="heading-element">Issues it fixes</h2><span id="issues-it-fixes"></span></div>
+<ul>
+<li><code>Add-WindowsCapability</code>, <code>Enable-WindowsOptionalFeature</code>, <code>DISM /Add-Capability</code> or
+"Turn Windows features on or off" failing with <code>0x80073701</code>.</li>
+<li>A cumulative update that fails to install, with <code>ERROR_SXS_ASSEMBLY_MISSING</code> in <code>CBS.log</code>.</li>
+<li><code>DISM /RestoreHealth</code> and <code>sfc /scannow</code> reporting nothing to repair while the error persists.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">What it does</h2><span id="what-it-does"></span></div>
+<ol>
+<li>Scans every <code>*.log</code> file in <code>%SystemRoot%\Logs\CBS</code>, once each, with shared access (the active
+<code>CBS.log</code> is held open by TrustedInstaller).</li>
+<li>Takes the package identities from the <code>ERROR_SXS_ASSEMBLY_MISSING</code> lines themselves, not from the
+"Resolving" lines, which also list healthy packages.</li>
+<li>Proactive scan (on by default): also lists the packages referenced by the update plan whose
+Deployment manifest is missing from <code>WinSxS\Manifests</code>. CBS stops at the first missing manifest,
+so without this you would have to run the update and the script once per package.</li>
+<li>Dry run: prints each package with its current state, changes nothing.</li>
+<li>Apply: takes ownership of each package key, sets <code>CurrentState = 0</code>, then reads it back to verify.</li>
+</ol>
+<p>It writes a transcript to the current directory and returns a result object
+(<code>ErrorCount</code>, <code>PackagesFound</code>, <code>Processed</code>, <code>Verified</code>, <code>ExitCode</code>...).</p>
+<div class="markdown-heading"><h2 class="heading-element">Requirements</h2><span id="requirements"></span></div>
+<ul>
+<li>Windows PowerShell 5.1 or later, run as Administrator.</li>
+<li>The proactive scan reads amd64 manifests only.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">Usage</h2><span id="usage"></span></div>
+<p>Settings are at the top of the script:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$CBSPath</code></td>
+<td><code>%SystemRoot%\Logs\CBS</code></td>
+<td>CBS logs directory</td>
+</tr>
+<tr>
+<td><code>$LogDirectory</code></td>
+<td>current directory</td>
+<td>where the transcript is written</td>
+</tr>
+<tr>
+<td><code>$NoTranscript</code></td>
+<td><code>$false</code></td>
+<td><code>$true</code> to disable the transcript</td>
+</tr>
+<tr>
+<td><code>$DryRun</code></td>
+<td><code>$true</code></td>
+<td><code>$false</code> to write <code>CurrentState = 0</code></td>
+</tr>
+<tr>
+<td><code>$ProactiveScan</code></td>
+<td><code>$true</code></td>
+<td>also detect missing Deployment manifests</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight highlight-source-powershell notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# 1. Reproduce the failure (feature install or update) so CBS.log holds the error, then:
+.\Fix-SxsAssemblyMissing.ps1          # dry run: lists the packages
+
+# 2. Set $DryRun = $false in the script, run it again, then retry the installation."><pre><span class="pl-c"><span class="pl-c">#</span> 1. Reproduce the failure (feature install or update) so CBS.log holds the error, then:</span>
+.\Fix<span class="pl-k">-</span>SxsAssemblyMissing.ps1          <span class="pl-c"><span class="pl-c">#</span> dry run: lists the packages</span>
+
+<span class="pl-c"><span class="pl-c">#</span> 2. Set $DryRun = $false in the script, run it again, then retry the installation.</span></pre></div>
+<p>Exit codes: <code>0</code> success or dry run, <code>1</code> failure, <code>2</code> partial (some packages not verified).</p>
+<div class="markdown-heading"><h2 class="heading-element">Credits</h2><span id="credits"></span></div>
+<p>Based on the original script by Abhinav Joshi (v1.0, 2020), as published by Eric Schewe in
+<a href="https://www.pickysysadmin.ca/2023/03/10/error_sxs_assembly_missing-0x80073701-on-windows-server-2019/" rel="nofollow">ERROR_SXS_ASSEMBLY_MISSING (0x80073701) on Windows Server 2019</a>.
+The privilege helper (<code>AdjPriv</code>) and the take-ownership step come from that script. This version
+rewrites the rest: package extraction from the error lines only, every CBS log scanned, proactive
+detection of missing Deployment manifests, dry run, verification and result object.</p>
+<div class="markdown-heading"><h2 class="heading-element">License</h2><span id="license"></span></div>
+<p><a href="https://github.com/cerealkiller57540/Fix-SxsAssemblyMissing/tree/main/LICENSE">MIT</a>, for the changes and additions in this repository. The parts taken from the
+original script remain credited to their author.</p>
+</main>
+<footer>Source and issues: <a href="https://github.com/cerealkiller57540/Fix-SxsAssemblyMissing">cerealkiller57540/Fix-SxsAssemblyMissing</a> · Updated 2026-12-08 · <a href="../index.html">All projects</a> · <a href="../compatibility.html">Compatibility</a></footer>
+</div></body></html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neon Calendar Card — custom card for Home Assistant</title>
+<meta name="description" content="Neon agenda card for Home Assistant: calendars and to-do lists, compact view unfolding into Agenda / Day / Week / Month, events added in plain words">
+<link rel="canonical" href="https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-calendar-card.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Neon Calendar Card — custom card for Home Assistant">
+<meta property="og:description" content="Neon agenda card for Home Assistant: calendars and to-do lists, compact view unfolding into Agenda / Day / Week / Month, events added in plain words">
+<meta property="og:url" content="https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-calendar-card.html">
+<meta property="og:site_name" content="Neon Cards for Home Assistant">
+<meta property="og:image" content="https://raw.githubusercontent.com/cerealkiller57540/neon-calendar-card/main/images/week.png">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/cerealkiller57540/neon-calendar-card/main/images/week.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Neon Calendar Card", "description": "Neon agenda card for Home Assistant: calendars and to-do lists, compact view unfolding into Agenda / Day / Week / Month, events added in plain words", "codeRepository": "https://github.com/cerealkiller57540/neon-calendar-card", "url": "https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-calendar-card.html", "author": {"@type": "Person", "name": "cerealkiller57540", "url": "https://github.com/cerealkiller57540"}, "dateModified": "2026-12-04", "keywords": "agenda, calendar, custom-card, hacs, home-assistant, home-assistant-card, lovelace, lovelace-card, neon, todo", "image": "https://raw.githubusercontent.com/cerealkiller57540/neon-calendar-card/main/images/week.png", "softwareVersion": "0.7.3"}</script>
+<link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<nav class="crumbs"><a href="../index.html">Neon Cards for Home Assistant</a> › Dashboard cards</nav>
+<header class="page-head"><h1>Neon Calendar Card</h1>
+<p class="lead">Neon agenda card for Home Assistant: calendars and to-do lists, compact view unfolding into Agenda / Day / Week / Month, events added in plain words</p>
+<p class="facts"><a href="https://github.com/cerealkiller57540/neon-calendar-card/releases/latest">v0.7.3</a> · Home Assistant 2026.5+</p>
+<div class="actions"><a class="btn" href="https://github.com/cerealkiller57540/neon-calendar-card">View on GitHub</a><a class="my-badge" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=cerealkiller57540&amp;repository=neon-calendar-card&amp;category=plugin"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open Marketplace repository on My Home Assistant"></a></div></header>
+<p class="intro">Your calendars and to-do lists in one card: folded, it shows what comes next and the next few days; a tap unfolds it into Agenda, Day, Week and Month views. You add an event by typing it in plain words, like `meeting friday 10am`, and a preview shows what will be written before anything is saved. Pick it if you want one place on the dashboard for appointments, bin days, birthdays and tasks, without a separate card for each.</p>
+<main class="markdown-body">
+<div align="center">
+<div class="markdown-heading"><h2 class="heading-element">Neon Calendar Card</h2><span id="neon-calendar-card"></span></div>
+<p><strong>A neon agenda card for Home Assistant: your calendars and to-do lists in one compact card that unfolds into Agenda, Day, Week and Month views, with event creation in plain words.</strong></p>
+
+
+<a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/neon-calendar-card/main/images/week.png"><img src="https://raw.githubusercontent.com/cerealkiller57540/neon-calendar-card/main/images/week.png" alt="Neon Calendar Card, week view: events as glowing blocks, a now line, suggested slots from the weather forecast" width="720" style="max-width: 100%;" loading="lazy"></a>
+</div>
+<p>Folded, the card shows what comes next and the next few days. A tap unfolds it in place (or in a popup) into four views. Events and tasks update live, without polling: the card subscribes to each calendar and each list through Home Assistant.</p>
+<p>
+  <a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/neon-calendar-card/main/images/compact.png"><img src="https://raw.githubusercontent.com/cerealkiller57540/neon-calendar-card/main/images/compact.png" alt="Compact view: now and next, then the next three days" width="400" style="max-width: 100%;" loading="lazy"></a>
+  <a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/neon-calendar-card/main/images/agenda.png"><img src="https://raw.githubusercontent.com/cerealkiller57540/neon-calendar-card/main/images/agenda.png" alt="Agenda view: one row per event, tasks with their due date" width="400" style="max-width: 100%;" loading="lazy"></a>
+</p>
+<p>
+  <a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/neon-calendar-card/main/images/month.png"><img src="https://raw.githubusercontent.com/cerealkiller57540/neon-calendar-card/main/images/month.png" alt="Month view" width="400" style="max-width: 100%;" loading="lazy"></a>
+  <a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/neon-calendar-card/main/images/add.png"><img src="https://raw.githubusercontent.com/cerealkiller57540/neon-calendar-card/main/images/add.png" alt="Adding an event in plain words, with a live preview of what will be created" width="400" style="max-width: 100%;" loading="lazy"></a>
+</p>
+<p>
+  <a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/neon-calendar-card/main/images/sources.png"><img src="https://raw.githubusercontent.com/cerealkiller57540/neon-calendar-card/main/images/sources.png" alt="Unfolded agenda: a row of sources with the time fresh data was received and a reload button, birthdays from Life Events, bin days with an icon and a colour per bin type" width="720" style="max-width: 100%;" loading="lazy"></a>
+</p>
+<p><em>The screenshots use demo calendars. The card follows your Home Assistant language: English, French or Swedish.</em></p>
+<div class="markdown-heading"><h2 class="heading-element">✨ Features</h2><span id="-features"></span></div>
+<ul>
+<li><strong>Calendars and to-do lists together</strong>: any <code>calendar.*</code> and <code>todo.*</code> entity (Local Calendar, CalDAV, Google Calendar, Local To-do, Shopping List…), each in its own colour.</li>
+<li><strong>Compact view</strong> that unfolds into <strong>Agenda</strong>, <strong>Day</strong>, <strong>Week</strong> and <strong>Month</strong>, inline or in a popup. The last view used is remembered per device, across reloads.</li>
+<li><strong>Live</strong>: a now line, the current event with its progress bar and time left, a countdown to the next one, overdue tasks.</li>
+<li><strong>Add in plain words</strong>: type <code>meeting friday 10am</code>, <code>thursday 2pm-4pm team sync</code> or <code>task: water the plants saturday</code>; a preview shows the date, time and target before anything is written. English, French and Swedish words are understood, whatever the card language. <code>@name</code> picks another calendar or list.</li>
+<li><strong>The <code>+</code> button</strong> opens the full creation dialog (title, date, start, end, location, description), prefilled with what you typed.</li>
+<li><strong>Event details</strong>: tap an event to read it, edit it or delete it, including "this event" or "this and following" for recurring events, when the calendar allows it. Read-only calendars stay read-only.</li>
+<li><strong>Tasks</strong>: tick them off from the card; tasks with a due date appear on their day.</li>
+<li><strong>Reminders</strong> (optional): the card can write a tag such as <code>remind:30</code> in the event description; type <code>remind 30 min</code> or <code>no reminder</code> when adding. The <a href="#-reminder-blueprint">reminder blueprint</a> turns it into a notification.</li>
+<li><strong>Sources at a glance</strong>: unfolded, the card lists its calendars and lists. Each one shows when fresh data last arrived, a red warning when Home Assistant cannot read it, and a ⟳ button that asks a synced calendar (ICS, Google, CalDAV…) to reload now.</li>
+<li><strong>Birthdays and bin days</strong>: events from <a href="https://github.com/calebgab/ha-life-events">Life Events</a> read as <em>🎂 Sarah · turns 40</em> or <em>💍 Tom · 12 years</em>; events from <a href="https://github.com/mampfes/hacs_waste_collection_schedule">Waste Collection Schedule</a> get an icon and a colour per bin type (🗑 ♻ 📰 🍾 🍂…), guessed from the type name in English, French, German, Swedish or Dutch.</li>
+<li><strong>Suggested slots</strong> (optional): dashed, translucent blocks drawn from the hourly forecast (rain expected, a sunny window, morning frost) and from your habits (an event that came back at the same time 3 of the last 4 weeks). A click fills the add field; nothing is written until you confirm.</li>
+<li><strong>Holidays</strong>: calendars from the Holiday integration are detected and shown apart, muted and labelled <em>holiday</em>; they never count as a clash when you add an event, nor as a habit.</li>
+<li><strong>Optional effects</strong>: a halo that follows your home power use, an accent colour borrowed from the current event, a weather tint, film grain, background blur, and a stock ticker line.</li>
+<li><strong>Visual editor</strong>, with no YAML needed (English and French).</li>
+<li>Follows your Home Assistant theme colours, your 12 h or 24 h time format and your first day of the week. Respects <code>prefers-reduced-motion</code>.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">📦 Installation</h2><span id="-installation"></span></div>
+<p><strong>Requires Home Assistant 2026.5 or newer</strong> (the card uses the live calendar subscription added in that release).</p>
+<div class="markdown-heading"><h3 class="heading-element">HACS (recommended)</h3><span id="hacs-recommended"></span></div>
+<ol>
+<li>Click the <strong>Open in HACS</strong> button above, or add this repository as a custom repository in HACS (category <strong>Dashboard</strong>): <code>https://github.com/cerealkiller57540/neon-calendar-card</code>.</li>
+<li>Download <strong>Neon Calendar Card</strong>.</li>
+<li>Reload your browser.</li>
+</ol>
+<div class="markdown-heading"><h3 class="heading-element">Manual</h3><span id="manual"></span></div>
+<ol>
+<li>Copy <a href="https://github.com/cerealkiller57540/neon-calendar-card/blob/main/dist/neon-calendar-card.js"><code>dist/neon-calendar-card.js</code></a> to <code>config/www/</code>.</li>
+<li>Add a dashboard resource: URL <code>/local/neon-calendar-card.js</code>, type <strong>JavaScript module</strong>.</li>
+</ol>
+<div class="markdown-heading"><h2 class="heading-element">🚀 Usage</h2><span id="-usage"></span></div>
+<p>Add a card from the dashboard editor and search for <strong>Neon Calendar</strong>, or use YAML:</p>
+<div class="highlight highlight-source-yaml notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="type: custom:neon-calendar-card
+title: Agenda
+entities:
+  - calendar.family
+  - entity: calendar.work
+    name: Work
+    color: &#x27;#ff4fd8&#x27;
+  - todo.shopping_list
+weather_entity: weather.home        # optional: header weather, suggested slots"><pre><span class="pl-ent">type</span>: <span class="pl-s">custom:neon-calendar-card</span>
+<span class="pl-ent">title</span>: <span class="pl-s">Agenda</span>
+<span class="pl-ent">entities</span>:
+  - <span class="pl-s">calendar.family</span>
+  - <span class="pl-ent">entity</span>: <span class="pl-s">calendar.work</span>
+    <span class="pl-ent">name</span>: <span class="pl-s">Work</span>
+    <span class="pl-ent">color</span>: <span class="pl-s"><span class="pl-pds">'</span>#ff4fd8<span class="pl-pds">'</span></span>
+  - <span class="pl-s">todo.shopping_list</span>
+<span class="pl-ent">weather_entity</span>: <span class="pl-s">weather.home        </span><span class="pl-c"><span class="pl-c">#</span> optional: header weather, suggested slots</span></pre></div>
+<div class="markdown-heading"><h2 class="heading-element">⚙️ Options</h2><span id="️-options"></span></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>entities</code></td>
+<td>list</td>
+<td><strong>required</strong></td>
+<td><code>calendar.*</code> and <code>todo.*</code> entities. Each item is an id, or <code>{ entity, name, color, holiday, kind }</code> (<code>holiday: true/false</code> overrides the automatic detection; <code>kind: life</code> or <code>kind: waste</code> applies the birthday or bin-day look to a calendar from another integration)</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>string</td>
+<td>language default</td>
+<td>Card title</td>
+</tr>
+<tr>
+<td><code>default_view</code></td>
+<td>string</td>
+<td><code>week</code></td>
+<td>View when unfolded: <code>agenda</code>, <code>day</code>, <code>week</code>, <code>month</code></td>
+</tr>
+<tr>
+<td><code>expand</code></td>
+<td>string</td>
+<td><code>inline</code></td>
+<td>Unfold <code>inline</code> (in the card) or as a <code>popup</code></td>
+</tr>
+<tr>
+<td><code>remember_view</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>Remember the last view and whether the card was unfolded, per device</td>
+</tr>
+<tr>
+<td><code>show_next</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>Show the next event in the "now" banner. It is always hidden while an event is ongoing; <code>false</code> hides it everywhere</td>
+</tr>
+<tr>
+<td><code>compact_days</code></td>
+<td>number</td>
+<td><code>3</code></td>
+<td>Days shown in the compact view (1–7)</td>
+</tr>
+<tr>
+<td><code>compact_max</code></td>
+<td>number</td>
+<td><code>3</code></td>
+<td>Maximum rows per day in the compact view (1–10)</td>
+</tr>
+<tr>
+<td><code>weather_entity</code></td>
+<td>string</td>
+<td>—</td>
+<td><code>weather.*</code> entity for the header and the weather-based suggested slots</td>
+</tr>
+<tr>
+<td><code>quick_add</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>Show the add field and the <code>+</code> button</td>
+</tr>
+<tr>
+<td><code>default_calendar</code> / <code>default_todo</code></td>
+<td>string</td>
+<td>first writable</td>
+<td>Where a new event or task goes when no <code>@name</code> is typed</td>
+</tr>
+<tr>
+<td><code>reminder_tag</code></td>
+<td>string</td>
+<td>—</td>
+<td>e.g. <code>remind</code>: the card writes <code>remind:&lt;minutes&gt;</code> in the description and reads "remind 30 min" / "no reminder" when adding. Unset, reminder words stay in the title</td>
+</tr>
+<tr>
+<td><code>reminder_default</code></td>
+<td>number</td>
+<td><code>15</code></td>
+<td>Default reminder in minutes; it is not written, only a different value is</td>
+</tr>
+<tr>
+<td><code>reminder_automation</code></td>
+<td>string</td>
+<td>—</td>
+<td><code>automation.*</code> restarted after the card creates an event, so a calendar-triggered automation reads the new event at once</td>
+</tr>
+<tr>
+<td><code>ghost</code></td>
+<td>number</td>
+<td><code>0.45</code></td>
+<td>Opacity of the suggested slots (<code>0</code> = off)</td>
+</tr>
+<tr>
+<td><code>ghost_types</code></td>
+<td>list</td>
+<td>all</td>
+<td>Which suggestions to show: <code>rain</code>, <code>sun</code>, <code>frost</code>, <code>habit</code></td>
+</tr>
+<tr>
+<td><code>hour_h</code></td>
+<td>number</td>
+<td><code>40</code></td>
+<td>Height of one hour in Day and Week views, in px (20–120)</td>
+</tr>
+<tr>
+<td><code>radius</code>, <code>fill</code>, <code>glow</code>, <code>edge</code>, <code>now_glow</code>, <code>density</code>, <code>progress_h</code>, <code>pulse</code>, <code>scan</code></td>
+<td>number</td>
+<td><code>7</code>, <code>0.13</code>, <code>14</code>, <code>3</code>, <code>13</code>, <code>1.1</code>, <code>9</code>, <code>0.5</code>, <code>0.6</code></td>
+<td>Look: corner radius, block fill, glow, left edge, now-line glow, row density, progress bar height, pulse of the current event, scanline</td>
+</tr>
+<tr>
+<td><code>power_entity</code></td>
+<td>string</td>
+<td>—</td>
+<td>Power sensor (W or kW) driving the halo</td>
+</tr>
+<tr>
+<td><code>power_low</code> / <code>power_high</code></td>
+<td>number</td>
+<td><code>1500</code> / <code>4500</code></td>
+<td>Calm below this power (W), red from that one</td>
+</tr>
+<tr>
+<td><code>ambient</code></td>
+<td>number</td>
+<td><code>0.6</code></td>
+<td>Strength of the power halo (<code>0</code> = off)</td>
+</tr>
+<tr>
+<td><code>chameleon</code></td>
+<td>number</td>
+<td><code>0.5</code></td>
+<td>Accent borrowed from the colour of the current event (<code>0</code> = off)</td>
+</tr>
+<tr>
+<td><code>weather_tint</code></td>
+<td>number</td>
+<td><code>0.5</code></td>
+<td>Tint from the current weather (<code>0</code> = off)</td>
+</tr>
+<tr>
+<td><code>grain</code></td>
+<td>number</td>
+<td><code>0.08</code></td>
+<td>Film grain (0–0.4)</td>
+</tr>
+<tr>
+<td><code>blur</code></td>
+<td>number</td>
+<td><code>0</code></td>
+<td>Background blur in px (0–20)</td>
+</tr>
+<tr>
+<td><code>stock_entities</code></td>
+<td>list</td>
+<td>—</td>
+<td>Sensors with Yahoo Finance–style attributes (<code>regularMarketPrice</code>, <code>marketState</code>…), shown as a rotating ticker line</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h2 class="heading-element">🔔 Reminder blueprint</h2><span id="-reminder-blueprint"></span></div>
+
+<p><a href="https://github.com/cerealkiller57540/neon-calendar-card/blob/main/blueprints/neon-calendar-reminders.yaml"><code>blueprints/neon-calendar-reminders.yaml</code></a> creates a reminder for each event of a calendar, as a persistent notification, dismissed when the event ends. Add extra actions in the blueprint, such as a phone notification.</p>
+<ol>
+<li>Import it with the button above, then create an automation from it and pick your calendar.</li>
+<li>In the card, set <code>reminder_tag</code> to the same word as the blueprint (<code>remind</code> by default), and <code>reminder_automation</code> to the automation you just created.</li>
+<li>Add <code>meeting friday 10am remind 30 min</code>: the card writes <code>remind:30</code> in the description, and the reminder comes 30 minutes before.</li>
+</ol>
+<p>Events without a tag use the default delay (15 minutes, 6 PM the day before for all-day events); set it to 0 to be reminded of tagged events only. Delays are rounded to the nearest step: 5, 15, 30, 60, 120, 360 or 1440 minutes.</p>
+<p>Home Assistant's calendar trigger reads the calendar only every 15 minutes, so an event added shortly before its reminder could be missed. The automation restarts itself after any <code>calendar.create_event</code>, update or delete service call (scripts, voice assistants), and the card restarts it after its own writes through <code>reminder_automation</code>: new events are seen at once.</p>
+<div class="markdown-heading"><h2 class="heading-element">❓ FAQ</h2><span id="-faq"></span></div>
+<p><strong>Which languages are supported?</strong> The card speaks English, French and Swedish, following your Home Assistant language; the editor is in English and French. The add field understands the three languages' day names and keywords, whatever the card language.</p>
+<p><strong>Does the card write anything on its own?</strong> No. It writes only when you confirm an addition, tick a task, or save or delete in the event dialog. Suggested slots are drawn, never written.</p>
+<p><strong>Why can't I edit some events?</strong> The card offers what the calendar integration allows. Some calendars accept deleting but not editing, and some are read-only: the dialog says so.</p>
+<p><strong>How do the reminders work?</strong> The card does not send notifications itself. With <code>reminder_tag</code> set, it stores the reminder in the event description, and the <a href="#-reminder-blueprint">reminder blueprint</a> (or your own automation) reads it and notifies you. If an event's title changes between its reminder and its end, that one notification is not dismissed automatically: dismiss it by hand.</p>
+<p><strong>What does ⟳ do, and why not on every source?</strong> It asks Home Assistant to reload that calendar or list now (<code>homeassistant.update_entity</code>), instead of waiting for the integration's own schedule (once a day for a Remote Calendar ICS). Calendars and lists stored inside Home Assistant (Local Calendar, Local To-do, Shopping List, Holiday) have nothing to reload, so they have no ⟳. If an integration ignores the request, the button stops spinning after 20 seconds and nothing changes. <em>Received HH:MM</em> is the time the card last got fresh data from Home Assistant, not a sync time reported by the integration: Home Assistant does not expose one.</p>
+<p><strong>Where do the habit suggestions come from?</strong> From the past 4 weeks of your calendars, read once a day: an event with the same title, on the same weekday at about the same time, in at least 3 of those weeks.</p>
+<p><strong>My calendar stays empty.</strong> The card needs Home Assistant 2026.5 or newer: older versions refuse the live calendar subscription it relies on.</p>
+<div class="markdown-heading"><h2 class="heading-element">🌃 More neon cards</h2><span id="-more-neon-cards"></span></div>
+<div class="markdown-heading"><h2 class="heading-element">🧱 How this repository is built</h2><span id="-how-this-repository-is-built"></span></div>
+<p><code>dist/neon-calendar-card.js</code> is the file HACS installs. It is built from the version running on the author's own Home Assistant: personal defaults are replaced with neutral ones, the version number is stamped, and the build stops if a local IP address or a token is found. That working copy is not published; bugs and suggestions are welcome as issues.</p>
+<p>This card is part of a family. See the full collection at <a href="https://github.com/cerealkiller57540/Home-Assistant-Neon-Cards"><strong>Home-Assistant-Neon-Cards</strong></a>.</p>
+<hr>
+<div class="markdown-heading"><h2 class="heading-element">🐾 Support this project</h2><span id="-support-this-project"></span></div>
+<p>If you enjoy these cards, please consider donating to <strong>Quatre Pattes</strong>, an animal rescue organization.</p>
+
+<blockquote>
+<p>💛 No need to support me — just <a href="https://www.four-paws.org/">help the animals</a>. Thank you!</p>
+</blockquote>
+<hr>
+<div class="markdown-heading"><h2 class="heading-element">🤝 Contributing</h2><span id="-contributing"></span></div>
+<ol>
+<li>Fork the repo</li>
+<li>Create your branch: <code>git checkout -b feature/my-card</code></li>
+<li>Commit and push</li>
+<li>Open a Pull Request</li>
+</ol>
+<hr>
+<div class="markdown-heading"><h2 class="heading-element">📄 License</h2><span id="-license"></span></div>
+<p><a href="https://github.com/cerealkiller57540/neon-calendar-card/tree/main/LICENSE">MIT License</a></p>
+</main>
+<footer>Source and issues: <a href="https://github.com/cerealkiller57540/neon-calendar-card">cerealkiller57540/neon-calendar-card</a> · Updated 2026-12-04 · <a href="../index.html">All projects</a> · <a href="../compatibility.html">Compatibility</a></footer>
+</div></body></html>
