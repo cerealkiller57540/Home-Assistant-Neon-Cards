@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entity Picture — Home Assistant integration</title>
+<meta name="description" content="Give any Home Assistant entity its own picture from the UI, no YAML">
+<link rel="canonical" href="https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/entity-picture.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Entity Picture — Home Assistant integration">
+<meta property="og:description" content="Give any Home Assistant entity its own picture from the UI, no YAML">
+<meta property="og:url" content="https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/entity-picture.html">
+<meta property="og:site_name" content="Neon Cards for Home Assistant">
+<meta property="og:image" content="https://raw.githubusercontent.com/cerealkiller57540/entity-picture/main/images/after.png">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/cerealkiller57540/entity-picture/main/images/after.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Entity Picture", "description": "Give any Home Assistant entity its own picture from the UI, no YAML", "codeRepository": "https://github.com/cerealkiller57540/entity-picture", "url": "https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/entity-picture.html", "author": {"@type": "Person", "name": "cerealkiller57540", "url": "https://github.com/cerealkiller57540"}, "dateModified": "2026-12-24", "keywords": "custom-integration, customize, entity-picture, hacs, home-assistant, home-assistant-integration", "image": "https://raw.githubusercontent.com/cerealkiller57540/entity-picture/main/images/after.png", "softwareVersion": "0.1.1"}</script>
+<link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<nav class="crumbs"><a href="../index.html">Neon Cards for Home Assistant</a> › Integrations</nav>
+<header class="page-head"><h1>Entity Picture</h1>
+<p class="lead">Give any Home Assistant entity its own picture from the UI, no YAML</p>
+<p class="facts"><a href="https://github.com/cerealkiller57540/entity-picture/releases/latest">v0.1.1</a> · Home Assistant 2026.12+</p>
+<div class="actions"><a class="btn" href="https://github.com/cerealkiller57540/entity-picture">View on GitHub</a><a class="my-badge" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=cerealkiller57540&amp;repository=entity-picture&amp;category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open Marketplace repository on My Home Assistant"></a></div></header>
+<p class="intro">For anyone who wants a custom picture on a Home Assistant entity without editing customize.yaml: a media player with no artwork, a lamp, a person, a sensor. You choose the entity and upload an image in a form, and it replaces the entity_picture attribute right away, with no restart and no file to copy into the www folder. Delete it and the original picture comes back.</p>
+<main class="markdown-body">
+<div align="center">
+<a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/entity-picture/main/custom_components/entity_picture/brand/icon%402x.png"><img src="https://raw.githubusercontent.com/cerealkiller57540/entity-picture/main/custom_components/entity_picture/brand/icon%402x.png" alt="Entity Picture" width="160" style="max-width: 100%;" loading="lazy"></a>
+<div class="markdown-heading"><h2 class="heading-element">Entity Picture</h2><span id="entity-picture"></span></div>
+<p><strong>Give any Home Assistant entity its own picture, from the UI. No YAML.</strong></p>
+
+
+<table>
+<thead>
+<tr>
+<th align="center">Before</th>
+<th align="center">After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center"><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/entity-picture/main/images/before.png"><img src="https://raw.githubusercontent.com/cerealkiller57540/entity-picture/main/images/before.png" alt="A media player with its default artwork" width="400" style="max-width: 100%;" loading="lazy"></a></td>
+<td align="center"><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/entity-picture/main/images/after.png"><img src="https://raw.githubusercontent.com/cerealkiller57540/entity-picture/main/images/after.png" alt="The same media player with a custom picture" width="400" style="max-width: 100%;" loading="lazy"></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Home Assistant lets you change an entity's name and icon from its settings, but not its picture: that takes <code>customize:</code> and <code>entity_picture</code> in YAML, plus a file dropped in <code>www</code>. This integration does it with a form: pick an entity, pick a file, done.</p>
+<div class="markdown-heading"><h2 class="heading-element">✨ Features</h2><span id="-features"></span></div>
+<ul>
+<li><strong>Upload from the browser</strong>: PNG, JPEG, GIF or WebP, up to 5 MB.</li>
+<li><strong>Applied immediately</strong>, without a restart.</li>
+<li><strong>Survives restarts</strong> and updates of the integration that owns the entity.</li>
+<li><strong>Reversible</strong>: delete the picture and the entity gets its original one back. The uploaded file is deleted too.</li>
+<li>English and French.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">📦 Installation</h2><span id="-installation"></span></div>
+<p>Requires Home Assistant <strong>2026.12</strong> or newer.</p>
+<p><strong>HACS</strong>: use the button above, or add <code>https://github.com/cerealkiller57540/entity-picture</code> as a custom repository of type <em>Integration</em>. Download it, then restart Home Assistant.</p>
+<p><strong>Manual</strong>: copy <code>custom_components/entity_picture</code> into your <code>config/custom_components</code> folder, then restart Home Assistant.</p>
+<div class="markdown-heading"><h2 class="heading-element">🖼️ Usage</h2><span id="️-usage"></span></div>
+<ol>
+<li>Go to <strong>Settings → Devices &amp; services → Add integration</strong> and choose <strong>Entity Picture</strong>.</li>
+<li>On the integration page, click <strong>Add picture</strong>.</li>
+<li>Choose the entity and the file.</li>
+</ol>
+<p>
+  <a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/entity-picture/main/images/add.png"><img src="https://raw.githubusercontent.com/cerealkiller57540/entity-picture/main/images/add.png" alt="The Add picture form, with an entity and a file" width="330" style="max-width: 100%;" loading="lazy"></a>
+  <a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/entity-picture/main/images/integration.png"><img src="https://raw.githubusercontent.com/cerealkiller57540/entity-picture/main/images/integration.png" alt="The integration page listing the pictures" width="470" style="max-width: 100%;" loading="lazy"></a>
+</p>
+<p>Each picture is listed on the integration page: the cog changes it, the menu deletes it.</p>
+<div class="markdown-heading"><h3 class="heading-element">Where does the picture show up?</h3><span id="where-does-the-picture-show-up"></span></div>
+<p>Wherever the frontend reads <code>entity_picture</code>, for instance:</p>
+<ul>
+<li><strong>Tile</strong> card, with <strong>Show entity picture</strong> turned on (<code>show_entity_picture: true</code>);</li>
+<li><strong>Entities</strong> and <strong>Glance</strong> cards;</li>
+<li><strong>media player</strong> cards.</li>
+</ul>
+<p>Custom cards decide for themselves: one that ignores <code>entity_picture</code> keeps showing its icon.</p>
+<div class="markdown-heading"><h2 class="heading-element"><g-emoji class="g-emoji" alias="warning">⚠️</g-emoji> Good to know</h2><span id="️-good-to-know"></span></div>
+<ul>
+<li><strong>The picture is static.</strong> On a media player it replaces the artwork of whatever is playing.</li>
+<li><strong>Pictures are served without authentication</strong>, under a random file name, like files in <code>www</code>. Do not upload anything private.</li>
+<li><strong>Renaming an entity ID</strong> detaches its picture: delete it and add it again.</li>
+<li><strong>SVG is not accepted</strong>, because an SVG file can contain scripts.</li>
+<li><strong>How it works</strong>: the picture is written into the in-memory <code>customize</code> values that Home Assistant merges into every state. Your YAML files are never touched, but this is an internal mechanism, so a future Home Assistant release could require an update here.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">🐾 Support this project</h2><span id="-support-this-project"></span></div>
+<p>If you enjoy this integration, please consider donating to <strong>Quatre Pattes</strong>, an animal rescue organization.</p>
+
+<blockquote>
+<p>💛 No need to support me — just <a href="https://www.four-paws.org/">help the animals</a>. Thank you!</p>
+</blockquote>
+<div class="markdown-heading"><h2 class="heading-element">📄 License</h2><span id="-license"></span></div>
+<p><a href="https://github.com/cerealkiller57540/entity-picture/blob/main/LICENSE">MIT License</a></p>
+</main>
+<footer>Source and issues: <a href="https://github.com/cerealkiller57540/entity-picture">cerealkiller57540/entity-picture</a> · Updated 2026-12-24 · <a href="../index.html">All projects</a> · <a href="../compatibility.html">Compatibility</a></footer>
+</div></body></html>

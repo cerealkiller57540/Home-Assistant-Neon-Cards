@@ -65,5 +65,6 @@ footer{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--line);color
 .tile{display:flex;flex-direction:column;border-radius:10px;border:1px solid var(--line);border-left:3px solid var(--teal);background:var(--panel);overflow:hidden;color:var(--txt)}
 .tile:hover{text-decoration:none;box-shadow:0 0 22px rgba(0,232,255,.22);border-left-color:var(--pink)}
 .tile img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#000}
+.tile img[src*="/brand/icon"]{object-fit:contain}
 .tile div{padding:.8rem 1rem 1rem}.tile h3{margin:0 0 .3rem;font-size:1.02rem;color:#fff}.tile p{margin:0;font-size:.86rem;color:var(--dim)}
 h2.sec{font-size:1.3rem;margin:2.4rem 0 1rem;color:var(--amber);letter-spacing:1px;text-transform:uppercase}
