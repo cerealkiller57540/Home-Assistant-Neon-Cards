@@ -12,12 +12,12 @@
 <meta property="og:image" content="https://raw.githubusercontent.com/cerealkiller57540/neon-solar-production-card/main/images/main.png">
 <meta name="twitter:image" content="https://raw.githubusercontent.com/cerealkiller57540/neon-solar-production-card/main/images/main.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Neon Solar Production Card", "description": "Solar production card for Home Assistant: a panel in perspective whose cells light up with your power, with WebGL rain and frost on the glass.", "codeRepository": "https://github.com/cerealkiller57540/neon-solar-production-card", "url": "https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-solar-production-card.html", "author": {"@type": "Person", "name": "cerealkiller57540", "url": "https://github.com/cerealkiller57540"}, "dateModified": "2026-12-24", "keywords": "cyberpunk, energy, hacs, home-assistant, home-assistant-card, lovelace, lovelace-custom-card, neon, solar, webgl", "image": "https://raw.githubusercontent.com/cerealkiller57540/neon-solar-production-card/main/images/main.png", "softwareVersion": "2.3.1"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Neon Solar Production Card", "description": "Solar production card for Home Assistant: a panel in perspective whose cells light up with your power, with WebGL rain and frost on the glass.", "codeRepository": "https://github.com/cerealkiller57540/neon-solar-production-card", "url": "https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-solar-production-card.html", "author": {"@type": "Person", "name": "cerealkiller57540", "url": "https://github.com/cerealkiller57540"}, "dateModified": "2026-12-24", "keywords": "cyberpunk, energy, hacs, home-assistant, home-assistant-card, lovelace, lovelace-custom-card, neon, solar, webgl", "image": "https://raw.githubusercontent.com/cerealkiller57540/neon-solar-production-card/main/images/main.png", "softwareVersion": "2.4.0"}</script>
 <link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
 <nav class="crumbs"><a href="../index.html">Neon Cards for Home Assistant</a> › Dashboard cards</nav>
 <header class="page-head"><h1>Neon Solar Production Card</h1>
 <p class="lead">Solar production card for Home Assistant: a panel in perspective whose cells light up with your power, with WebGL rain and frost on the glass.</p>
-<p class="facts"><a href="https://github.com/cerealkiller57540/neon-solar-production-card/releases/latest">v2.3.1</a> · Home Assistant 2024.1+</p>
+<p class="facts"><a href="https://github.com/cerealkiller57540/neon-solar-production-card/releases/latest">v2.4.0</a> · Home Assistant 2024.1+</p>
 <div class="actions"><a class="btn" href="https://github.com/cerealkiller57540/neon-solar-production-card">View on GitHub</a><a class="my-badge" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=cerealkiller57540&amp;repository=neon-solar-production-card&amp;category=plugin"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open Marketplace repository on My Home Assistant"></a></div></header>
 <p class="intro">Your solar production as a panel seen in perspective: cells light up one after the other as the power rises, so you read the output before you read the number. With a weather entity, rain runs down the glass and frost grows from its edges when it gets cold. Pick it if you want one card for the current power, with the energy of the day and the forecast beside it when you have those sensors.</p>
 <main class="markdown-body">
@@ -143,7 +143,7 @@ weather_entity: weather.home             # optional — icon, rain and frost"><p
 <td><code>production_threshold</code></td>
 <td>number</td>
 <td>—</td>
-<td>Draws a line on the sparkline; below it (in W), the figure is replaced by "Waiting for sun"</td>
+<td>Draws a line on the sparkline; below it (in W), the figure is replaced by "Waiting for sun" ("En attente du soleil" in French)</td>
 </tr>
 <tr>
 <td><code>decimal_places</code></td>
@@ -237,7 +237,7 @@ weather_entity: weather.home             # optional — icon, rain and frost"><p
 </table>
 <p>The other <code>sheen_*</code>, <code>value_*</code>, <code>rain_*</code> and <code>frost_*</code> settings, along with the title and glow effects, are easiest to tune from the visual editor. Its <strong>Always visible (demo)</strong> toggles show rain or frost whatever the weather, so you can adjust them without waiting for winter.</p>
 <div class="markdown-heading"><h2 class="heading-element">❓ FAQ</h2><span id="-faq"></span></div>
-<p><strong>Which languages are supported?</strong> English and French. The editor follows your Home Assistant language: French if it is French, English otherwise. On the card itself, the default title and the 24-hour heading are translated; the short labels (<code>TODAY</code>, <code>FORECAST</code>, <code>Efficiency</code>, <code>MIN</code>, <code>AVG</code>, <code>MAX</code>) and "Waiting for sun" stay in English.</p>
+<p><strong>Which languages are supported?</strong> English and French. The editor follows your Home Assistant language: French if it is French, English otherwise. Since 2.4.0 the card itself is fully translated as well, short labels and messages included.</p>
 <p><strong>Only a few cells light up at full sun.</strong> Set <code>max_power</code> to the real peak power of your panels, in watts. If your sensor reports kilowatts, also set <code>input_unit: kW</code>.</p>
 <p><strong>There is no rain or frost.</strong> Both need <code>weather_entity</code>. Rain follows the condition (<code>rainy</code>, <code>pouring</code>, <code>lightning-rainy</code>, <code>snowy-rainy</code>), frost follows the entity's <code>temperature</code> attribute.</p>
 <p><strong>Some cards go blank on my Android phone.</strong> Android WebViews keep at most 8 WebGL contexts per page and drop the oldest one. This card uses one; set <code>sheen_gl: false</code> if you run many WebGL cards on the same view.</p>
