@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neon Solar Production Card — custom card for Home Assistant</title>
+<meta name="description" content="Solar production card for Home Assistant: a panel in perspective whose cells light up with your power, with WebGL rain and frost on the glass.">
+<link rel="canonical" href="https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-solar-production-card.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Neon Solar Production Card — custom card for Home Assistant">
+<meta property="og:description" content="Solar production card for Home Assistant: a panel in perspective whose cells light up with your power, with WebGL rain and frost on the glass.">
+<meta property="og:url" content="https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-solar-production-card.html">
+<meta property="og:site_name" content="Neon Cards for Home Assistant">
+<meta property="og:image" content="https://raw.githubusercontent.com/cerealkiller57540/neon-solar-production-card/main/images/main.png">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/cerealkiller57540/neon-solar-production-card/main/images/main.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Neon Solar Production Card", "description": "Solar production card for Home Assistant: a panel in perspective whose cells light up with your power, with WebGL rain and frost on the glass.", "codeRepository": "https://github.com/cerealkiller57540/neon-solar-production-card", "url": "https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-solar-production-card.html", "author": {"@type": "Person", "name": "cerealkiller57540", "url": "https://github.com/cerealkiller57540"}, "dateModified": "2026-12-24", "keywords": "cyberpunk, energy, hacs, home-assistant, home-assistant-card, lovelace, lovelace-custom-card, neon, solar, webgl", "image": "https://raw.githubusercontent.com/cerealkiller57540/neon-solar-production-card/main/images/main.png", "softwareVersion": "2.3.1"}</script>
+<link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<nav class="crumbs"><a href="../index.html">Neon Cards for Home Assistant</a> › Dashboard cards</nav>
+<header class="page-head"><h1>Neon Solar Production Card</h1>
+<p class="lead">Solar production card for Home Assistant: a panel in perspective whose cells light up with your power, with WebGL rain and frost on the glass.</p>
+<p class="facts"><a href="https://github.com/cerealkiller57540/neon-solar-production-card/releases/latest">v2.3.1</a> · Home Assistant 2024.1+</p>
+<div class="actions"><a class="btn" href="https://github.com/cerealkiller57540/neon-solar-production-card">View on GitHub</a><a class="my-badge" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=cerealkiller57540&amp;repository=neon-solar-production-card&amp;category=plugin"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open Marketplace repository on My Home Assistant"></a></div></header>
+<p class="intro">Your solar production as a panel seen in perspective: cells light up one after the other as the power rises, so you read the output before you read the number. With a weather entity, rain runs down the glass and frost grows from its edges when it gets cold. Pick it if you want one card for the current power, with the energy of the day and the forecast beside it when you have those sensors.</p>
+<main class="markdown-body">
+<div align="center">
+<div class="markdown-heading"><h2 class="heading-element">☀️ Neon Solar Production Card</h2><span id="️-neon-solar-production-card"></span></div>
+<p><strong>A solar panel in perspective for Home Assistant: the cells light up with your production, and the glass reacts to rain and frost.</strong></p>
+
+
+<a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/neon-solar-production-card/main/images/main.png"><img src="https://raw.githubusercontent.com/cerealkiller57540/neon-solar-production-card/main/images/main.png" alt="Neon Solar Production Card on a sunny day" width="480" style="max-width: 100%;" loading="lazy"></a>
+</div>
+<p>The number of lit cells follows the current power, and their colour goes from cold to hot as production rises. A WebGL layer on the glass draws the rain and the frost. It can also draw a sun reflection placed from the elevation and azimuth of <code>sun.sun</code>; it is off by default, because it passes over the number around noon.</p>
+<p>
+  <a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/neon-solar-production-card/main/images/rain.png"><img src="https://raw.githubusercontent.com/cerealkiller57540/neon-solar-production-card/main/images/rain.png" alt="Rain drops on the panel" width="400" style="max-width: 100%;" loading="lazy"></a>
+  <a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/neon-solar-production-card/main/images/frost.png"><img src="https://raw.githubusercontent.com/cerealkiller57540/neon-solar-production-card/main/images/frost.png" alt="Frost growing on the panel" width="400" style="max-width: 100%;" loading="lazy"></a>
+</p>
+<div class="markdown-heading"><h2 class="heading-element">✨ Features</h2><span id="-features"></span></div>
+<ul>
+<li><strong>Panel in perspective</strong> whose cells light up with the production, in watts or kilowatts.</li>
+<li><strong>Optional sun reflection</strong> on the glass, driven by <code>sun.sun</code> (off by default).</li>
+<li><strong>Rain and frost</strong> driven by a <code>weather</code> entity: drops slide down and bend the reflection, frost branches grow from the edges when it gets cold.</li>
+<li><strong>The figure is projected on the glass</strong>, in the same perspective as the cells.</li>
+<li><strong>Optional readouts</strong>: energy of the day, forecast, and any extra sensor.</li>
+<li><strong>Sparkline</strong> of the recent history, with an optional production threshold line.</li>
+<li><strong>Night mode</strong> from the sun's elevation, or earlier from a light sensor.</li>
+<li><strong>Full visual editor</strong>, with no YAML needed.</li>
+<li><strong>Tap, hold and double-tap actions.</strong></li>
+<li><strong>Easy on phones and tablets</strong>: animations are reduced by default there, and the shader stops when the card is off-screen.</li>
+</ul>
+<div class="markdown-heading"><h2 class="heading-element">📦 Installation</h2><span id="-installation"></span></div>
+<div class="markdown-heading"><h3 class="heading-element">HACS (recommended)</h3><span id="hacs-recommended"></span></div>
+<ol>
+<li>Click the <strong>Open in HACS</strong> button above, or add this repository as a custom repository in HACS (category <strong>Dashboard</strong>): <code>https://github.com/cerealkiller57540/neon-solar-production-card</code>.</li>
+<li>Download <strong>Neon Solar Production Card</strong>.</li>
+<li>Reload your browser.</li>
+</ol>
+<p>HACS registers one resource, <code>neon-solar-production-card.js</code>. The card type is <code>custom:neon-solar-card-webgl</code>.</p>
+<div class="markdown-heading"><h3 class="heading-element">Manual</h3><span id="manual"></span></div>
+<ol>
+<li>Copy <a href="https://github.com/cerealkiller57540/neon-solar-production-card/blob/main/dist/neon-solar-production-card.js"><code>dist/neon-solar-production-card.js</code></a> to <code>config/www/neon-solar-production-card/</code>.</li>
+<li>Add a dashboard resource: URL <code>/local/neon-solar-production-card/neon-solar-production-card.js</code>, type <strong>JavaScript module</strong>.</li>
+</ol>
+<div class="markdown-heading"><h2 class="heading-element">🚀 Usage</h2><span id="-usage"></span></div>
+<p>Add a card from the dashboard editor and search for <strong>Solar</strong>, or use YAML:</p>
+<div class="highlight highlight-source-yaml notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="type: custom:neon-solar-card-webgl
+entity: sensor.solar_power
+name: Solar production
+max_power: 5000                          # peak power of your panels, in W
+daily_entity: sensor.solar_energy_today  # optional
+forecast_entity: sensor.solar_forecast   # optional
+weather_entity: weather.home             # optional — icon, rain and frost"><pre><span class="pl-ent">type</span>: <span class="pl-s">custom:neon-solar-card-webgl</span>
+<span class="pl-ent">entity</span>: <span class="pl-s">sensor.solar_power</span>
+<span class="pl-ent">name</span>: <span class="pl-s">Solar production</span>
+<span class="pl-ent">max_power</span>: <span class="pl-c1">5000</span>                          <span class="pl-c"><span class="pl-c">#</span> peak power of your panels, in W</span>
+<span class="pl-ent">daily_entity</span>: <span class="pl-s">sensor.solar_energy_today  </span><span class="pl-c"><span class="pl-c">#</span> optional</span>
+<span class="pl-ent">forecast_entity</span>: <span class="pl-s">sensor.solar_forecast   </span><span class="pl-c"><span class="pl-c">#</span> optional</span>
+<span class="pl-ent">weather_entity</span>: <span class="pl-s">weather.home             </span><span class="pl-c"><span class="pl-c">#</span> optional — icon, rain and frost</span></pre></div>
+<div class="markdown-heading"><h2 class="heading-element">⚙️ Options</h2><span id="️-options"></span></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>entity</code></td>
+<td>string</td>
+<td><strong>required</strong></td>
+<td>Current production sensor</td>
+</tr>
+<tr>
+<td><code>input_unit</code></td>
+<td>string</td>
+<td><code>W</code></td>
+<td>Unit of that sensor: <code>W</code> or <code>kW</code></td>
+</tr>
+<tr>
+<td><code>max_power</code></td>
+<td>number</td>
+<td><code>5000</code></td>
+<td>Peak power of the installation, in W. It sets how many cells light up</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>—</td>
+<td>Card title</td>
+</tr>
+<tr>
+<td><code>daily_entity</code></td>
+<td>string</td>
+<td>—</td>
+<td>Energy produced today</td>
+</tr>
+<tr>
+<td><code>forecast_entity</code> / <code>forecast_unit</code></td>
+<td>string</td>
+<td>— / <code>W</code></td>
+<td>Forecast sensor and its unit (<code>W</code> or <code>kW</code>)</td>
+</tr>
+<tr>
+<td><code>secondary_entity</code>, <code>secondary_label</code>, <code>secondary_unit</code></td>
+<td>string</td>
+<td>—</td>
+<td>Any extra sensor, with its label and unit</td>
+</tr>
+<tr>
+<td><code>weather_entity</code></td>
+<td>string</td>
+<td>—</td>
+<td>Header icon, rain and frost</td>
+</tr>
+<tr>
+<td><code>luminosity_entity</code> / <code>night_threshold</code></td>
+<td>string / number</td>
+<td>— / <code>10</code></td>
+<td>Light sensor; at or below the threshold (lux) the card switches to night</td>
+</tr>
+<tr>
+<td><code>production_threshold</code></td>
+<td>number</td>
+<td>—</td>
+<td>Draws a line on the sparkline; below it (in W), the figure is replaced by "Waiting for sun"</td>
+</tr>
+<tr>
+<td><code>decimal_places</code></td>
+<td>number</td>
+<td><code>0</code></td>
+<td>Decimals of the minimum, average and maximum under the sparkline</td>
+</tr>
+<tr>
+<td><code>show_history</code> / <code>show_efficiency</code></td>
+<td>bool</td>
+<td><code>true</code></td>
+<td>Sparkline / percentage of peak power</td>
+</tr>
+<tr>
+<td><code>reduce_animations</code></td>
+<td>bool</td>
+<td><code>true</code> on mobile, else <code>false</code></td>
+<td>Fewer animations</td>
+</tr>
+<tr>
+<td><code>font_size</code></td>
+<td>string</td>
+<td><code>medium</code></td>
+<td><code>small</code>, <code>medium</code> or <code>large</code></td>
+</tr>
+<tr>
+<td><code>color_primary</code>, <code>color_cold</code>, <code>color_mid</code>, <code>color_hot</code>, <code>color_text</code>, <code>color_title</code></td>
+<td>colour</td>
+<td>theme</td>
+<td>Any CSS colour, including <code>var(--my-variable)</code></td>
+</tr>
+<tr>
+<td><code>tap_action</code>, <code>hold_action</code>, <code>double_tap_action</code></td>
+<td>object</td>
+<td><code>more-info</code>, <code>more-info</code>, <code>none</code></td>
+<td><code>more-info</code>, <code>navigate</code>, <code>url</code>, <code>perform-action</code>, <code>toggle</code>, <code>none</code></td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading"><h3 class="heading-element">Glass, rain and frost</h3><span id="glass-rain-and-frost"></span></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sheen_inten</code></td>
+<td><code>0</code></td>
+<td>Strength of the sun reflection. <code>0</code> = off, <code>0.77</code> = bright</td>
+</tr>
+<tr>
+<td><code>sheen_gl</code></td>
+<td><code>true</code></td>
+<td>WebGL layer. When off, the glass keeps a plain CSS sweep</td>
+</tr>
+<tr>
+<td><code>value_perspective</code></td>
+<td><code>true</code></td>
+<td>Project the figure on the glass</td>
+</tr>
+<tr>
+<td><code>rain_lvl</code></td>
+<td><code>0</code></td>
+<td><code>0</code> = follows the weather, otherwise forces the amount of rain (up to <code>1</code>)</td>
+</tr>
+<tr>
+<td><code>frost_auto</code></td>
+<td><code>true</code></td>
+<td>Frost follows the temperature of <code>weather_entity</code></td>
+</tr>
+<tr>
+<td><code>frost_below</code></td>
+<td><code>3</code></td>
+<td>Frost appears at or below this temperature, in °C</td>
+</tr>
+<tr>
+<td><code>frost_lvl</code></td>
+<td><code>0</code></td>
+<td><code>0</code> = follows the weather, otherwise forces the amount of frost (up to <code>1</code>)</td>
+</tr>
+<tr>
+<td><code>frost_style</code></td>
+<td><code>dendrites</code></td>
+<td><code>dendrites</code> (branches) or <code>cells</code> (crystals)</td>
+</tr>
+</tbody>
+</table>
+<p>The other <code>sheen_*</code>, <code>value_*</code>, <code>rain_*</code> and <code>frost_*</code> settings, along with the title and glow effects, are easiest to tune from the visual editor. Its <strong>Always visible (demo)</strong> toggles show rain or frost whatever the weather, so you can adjust them without waiting for winter.</p>
+<div class="markdown-heading"><h2 class="heading-element">❓ FAQ</h2><span id="-faq"></span></div>
+<p><strong>Which languages are supported?</strong> English and French. The editor and the card texts follow your Home Assistant language: French if it is French, English otherwise.</p>
+<p><strong>Only a few cells light up at full sun.</strong> Set <code>max_power</code> to the real peak power of your panels, in watts. If your sensor reports kilowatts, also set <code>input_unit: kW</code>.</p>
+<p><strong>There is no rain or frost.</strong> Both need <code>weather_entity</code>. Rain follows the condition (<code>rainy</code>, <code>pouring</code>, <code>lightning-rainy</code>, <code>snowy-rainy</code>), frost follows the entity's <code>temperature</code> attribute.</p>
+<p><strong>Some cards go blank on my Android phone.</strong> Android WebViews keep at most 8 WebGL contexts per page and drop the oldest one. This card uses one; set <code>sheen_gl: false</code> if you run many WebGL cards on the same view.</p>
+<p><strong>Which theme is in the screenshots?</strong> Neo Tokyo, the author's own dark theme (not published). The card works with any theme.</p>
+<div class="markdown-heading"><h2 class="heading-element">🌃 More neon cards</h2><span id="-more-neon-cards"></span></div>
+<p>This card is part of a family. See the full collection at <a href="https://github.com/cerealkiller57540/Home-Assistant-Neon-Cards"><strong>Home-Assistant-Neon-Cards</strong></a>.</p>
+<div class="markdown-heading"><h2 class="heading-element">🧱 How this repository is built</h2><span id="-how-this-repository-is-built"></span></div>
+<p><code>dist/neon-solar-production-card.js</code> is the file HACS installs. It is built from the version running on the author's own Home Assistant, and the build stops if a local IP address or a token is found. That working copy is not published; bugs and suggestions are welcome as issues. Code comments are in French.</p>
+<hr>
+<div class="markdown-heading"><h2 class="heading-element">🐾 Support this project</h2><span id="-support-this-project"></span></div>
+<p>If you enjoy these cards, please consider donating to <strong>Quatre Pattes</strong>, an animal rescue organization.</p>
+
+<blockquote>
+<p>💛 No need to support me — just <a href="https://www.four-paws.org/">help the animals</a>. Thank you!</p>
+</blockquote>
+<hr>
+<div class="markdown-heading"><h2 class="heading-element">🤝 Contributing</h2><span id="-contributing"></span></div>
+<ol>
+<li>Fork the repo</li>
+<li>Create your branch: <code>git checkout -b feature/my-card</code></li>
+<li>Commit and push</li>
+<li>Open a Pull Request</li>
+</ol>
+<hr>
+<div class="markdown-heading"><h2 class="heading-element">📄 License</h2><span id="-license"></span></div>
+<p><a href="https://github.com/cerealkiller57540/neon-solar-production-card/tree/main/LICENSE">MIT License</a></p>
+</main>
+<footer>Source and issues: <a href="https://github.com/cerealkiller57540/neon-solar-production-card">cerealkiller57540/neon-solar-production-card</a> · Updated 2026-12-24 · <a href="../index.html">All projects</a> · <a href="../compatibility.html">Compatibility</a></footer>
+</div></body></html>

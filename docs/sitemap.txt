@@ -12,6 +12,7 @@ https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-media-c
 https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-entities-card.html
 https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-header-card-v2.html
 https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-calendar-card.html
+https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-solar-production-card.html
 https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-theme-snippets.html
 https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/livebox-extended.html
 https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/liveboxtv_ng.html

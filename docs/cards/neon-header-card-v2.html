@@ -12,12 +12,12 @@
 <meta property="og:image" content="https://raw.githubusercontent.com/cerealkiller57540/neon-header-card-v2/main/images/main.png">
 <meta name="twitter:image" content="https://raw.githubusercontent.com/cerealkiller57540/neon-header-card-v2/main/images/main.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Neon Header Card", "description": "Neon title and subtitle header for Home Assistant: glow, gradient text, flicker, scanline, slice glitch. HACS ready.", "codeRepository": "https://github.com/cerealkiller57540/neon-header-card-v2", "url": "https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-header-card-v2.html", "author": {"@type": "Person", "name": "cerealkiller57540", "url": "https://github.com/cerealkiller57540"}, "dateModified": "2026-12-07", "keywords": "custom-card, cyberpunk, dashboard, hacs, header, home-assistant, lovelace, neon", "image": "https://raw.githubusercontent.com/cerealkiller57540/neon-header-card-v2/main/images/main.png", "softwareVersion": "4.4.5"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Neon Header Card", "description": "Neon title and subtitle header for Home Assistant: glow, gradient text, flicker, scanline, slice glitch. HACS ready.", "codeRepository": "https://github.com/cerealkiller57540/neon-header-card-v2", "url": "https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-header-card-v2.html", "author": {"@type": "Person", "name": "cerealkiller57540", "url": "https://github.com/cerealkiller57540"}, "dateModified": "2026-12-24", "keywords": "custom-card, cyberpunk, dashboard, hacs, header, home-assistant, lovelace, neon", "image": "https://raw.githubusercontent.com/cerealkiller57540/neon-header-card-v2/main/images/main.png", "softwareVersion": "4.5.1"}</script>
 <link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
 <nav class="crumbs"><a href="../index.html">Neon Cards for Home Assistant</a> › Dashboard cards</nav>
 <header class="page-head"><h1 class="banner"><img src="https://raw.githubusercontent.com/cerealkiller57540/neon-header-card-v2/main/images/logo.png" alt="Neon Header Card"></h1>
 <p class="lead">Neon title and subtitle header for Home Assistant: glow, gradient text, flicker, scanline, slice glitch. HACS ready.</p>
-<p class="facts"><a href="https://github.com/cerealkiller57540/neon-header-card-v2/releases/latest">v4.4.5</a> · Home Assistant 2024.1+</p>
+<p class="facts"><a href="https://github.com/cerealkiller57540/neon-header-card-v2/releases/latest">v4.5.1</a> · Home Assistant 2024.1+</p>
 <div class="actions"><a class="btn" href="https://github.com/cerealkiller57540/neon-header-card-v2">View on GitHub</a><a class="my-badge" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=cerealkiller57540&amp;repository=neon-header-card-v2&amp;category=plugin"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open Marketplace repository on My Home Assistant"></a></div></header>
 <p class="intro">A section title for your dashboard, nothing more: title, subtitle, icon and optional neon effects. It has no template engine and reads no entity, so it stays cheap even with thirty of them on a page, and the effects switch off on phones and tablets. Pick it to structure a long dashboard into named sections.</p>
 <main class="markdown-body">
@@ -38,6 +38,7 @@
 <li><strong>Neon glow</strong> (<code>glow</code>, <code>glow_color</code>, <code>glow_size</code>), <strong>two-colour gradient text</strong>, raw <code>text_shadow</code>.</li>
 <li><strong>Flicker</strong> and <strong>CRT scanline</strong> on the title, <strong>flicker</strong> on the subtitle.</li>
 <li><strong>Slice glitch</strong>: the text is cut into bands that slide sideways, with no RGB fringes. The copies inherit the colour, gradient and glow of the text. Continuous or in random bursts, tuned in <code>shared</code>.</li>
+<li><strong>Hacked effect</strong> (<code>hack</code>): permanent colour fringes, short scrambles and rarer full-header attacks, at random intervals. It can be combined with the slice glitch.</li>
 <li><strong>Frame</strong>: padding, background colour and opacity, optional blur, border colour, width, style and radius, horizontal and vertical alignment.</li>
 <li><strong>Tap action</strong>: none, navigate to a path, or open an entity's more-info dialog.</li>
 <li><strong>Visual editor</strong> with collapsible groups; options that depend on others only show when relevant.</li>
@@ -107,6 +108,23 @@ shared:
 <span class="pl-ent">shared</span>:
   <span class="pl-ent">glitch_burst_every</span>: <span class="pl-c1">10</span>    <span class="pl-c"><span class="pl-c">#</span> mean seconds between bursts, 0 = continuous</span>
   <span class="pl-ent">glitch_burst_len</span>: <span class="pl-c1">1.5</span>     <span class="pl-c"><span class="pl-c">#</span> seconds per burst</span></pre></div>
+<p>With the hacked effect on both texts:</p>
+<div class="highlight highlight-source-yaml notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="type: custom:neon-header-card-v2
+mode: both
+title:
+  text: DNS_CORE
+  hack: true
+subtitle:
+  text: port 53
+  hack: true"><pre><span class="pl-ent">type</span>: <span class="pl-s">custom:neon-header-card-v2</span>
+<span class="pl-ent">mode</span>: <span class="pl-s">both</span>
+<span class="pl-ent">title</span>:
+  <span class="pl-ent">text</span>: <span class="pl-s">DNS_CORE</span>
+  <span class="pl-ent">hack</span>: <span class="pl-c1">true</span>
+<span class="pl-ent">subtitle</span>:
+  <span class="pl-ent">text</span>: <span class="pl-s">port 53</span>
+  <span class="pl-ent">hack</span>: <span class="pl-c1">true</span></pre></div>
+<p>On phones and tablets, only the colour fringes are shown, without animation.</p>
 <p>Each card draws its own random phase and burst timing, so several headers on a page never glitch in sync.</p>
 <div class="markdown-heading"><h2 class="heading-element">⚙️ Options</h2><span id="️-options"></span></div>
 <p><strong>Top level</strong></p>
@@ -179,7 +197,12 @@ shared:
 <tr>
 <td><code>icon_glow_size</code></td>
 <td><code>glow_size</code></td>
-<td>Icon glow radius, independent of the text glow — a larger value spreads the halo thinner and keeps thin icons crisp</td>
+<td>Icon glow radius, independent of the text glow — a larger value spreads the halo thinner and keeps thin icons crisp. <code>0</code> = no icon glow</td>
+</tr>
+<tr>
+<td><code>icon_glow_color</code></td>
+<td><code>glow_color</code></td>
+<td>Icon glow colour</td>
 </tr>
 <tr>
 <td><code>gradient</code> / <code>gradient_from</code> / <code>gradient_to</code></td>
@@ -200,6 +223,11 @@ shared:
 <td><code>glitch</code></td>
 <td><code>false</code></td>
 <td>Slice glitch, tuned by the <code>glitch_*</code> options in <code>shared</code></td>
+</tr>
+<tr>
+<td><code>hack</code></td>
+<td><code>false</code></td>
+<td>Hacked effect, tuned by the <code>hack_*</code> options in <code>shared</code></td>
 </tr>
 <tr>
 <td><code>text_shadow</code></td>
@@ -278,6 +306,31 @@ shared:
 <td><code>1</code></td>
 <td>Seconds per burst</td>
 </tr>
+<tr>
+<td><code>hack_force</code></td>
+<td><code>1</code></td>
+<td>Hacked effect: jump amplitude</td>
+</tr>
+<tr>
+<td><code>hack_fringe</code></td>
+<td><code>1</code></td>
+<td>Width of the permanent colour fringes, <code>0</code> = none</td>
+</tr>
+<tr>
+<td><code>hack_every</code></td>
+<td><code>5.5</code></td>
+<td>Mean seconds between two scrambles, <code>0</code> = never</td>
+</tr>
+<tr>
+<td><code>hack_big_every</code></td>
+<td><code>30</code></td>
+<td>Mean seconds between two full-header attacks, <code>0</code> = never</td>
+</tr>
+<tr>
+<td><code>hack_color_a</code> / <code>hack_color_b</code></td>
+<td><code>#00e5ff</code> / <code>#ff1f5a</code></td>
+<td>The two fringe colours</td>
+</tr>
 </tbody>
 </table>
 <div class="markdown-heading"><h2 class="heading-element">❓ FAQ</h2><span id="-faq"></span></div>
@@ -311,5 +364,5 @@ shared:
 <div class="markdown-heading"><h2 class="heading-element">📄 License</h2><span id="-license"></span></div>
 <p><a href="https://github.com/cerealkiller57540/neon-header-card-v2/tree/main/LICENSE">MIT License</a></p>
 </main>
-<footer>Source and issues: <a href="https://github.com/cerealkiller57540/neon-header-card-v2">cerealkiller57540/neon-header-card-v2</a> · Updated 2026-12-07 · <a href="../index.html">All projects</a> · <a href="../compatibility.html">Compatibility</a></footer>
+<footer>Source and issues: <a href="https://github.com/cerealkiller57540/neon-header-card-v2">cerealkiller57540/neon-header-card-v2</a> · Updated 2026-12-24 · <a href="../index.html">All projects</a> · <a href="../compatibility.html">Compatibility</a></footer>
 </div></body></html>

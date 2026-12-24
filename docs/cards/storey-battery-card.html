@@ -12,12 +12,12 @@
 <meta property="og:image" content="https://raw.githubusercontent.com/cerealkiller57540/storey-battery-card/main/images/charge.gif">
 <meta name="twitter:image" content="https://raw.githubusercontent.com/cerealkiller57540/storey-battery-card/main/images/charge.gif">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Storey Battery Card", "description": "Home battery card for Home Assistant: a 3D Storey battery stack with live electric arcs (WebGL), dot-matrix panels, neon theme. HACS.", "codeRepository": "https://github.com/cerealkiller57540/storey-battery-card", "url": "https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/storey-battery-card.html", "author": {"@type": "Person", "name": "cerealkiller57540", "url": "https://github.com/cerealkiller57540"}, "dateModified": "2026-12-05", "keywords": "battery, custom-card, cyberpunk, dashboard, energy, hacs, home-assistant, home-battery, lovelace, neon, sunology, webgl", "image": "https://raw.githubusercontent.com/cerealkiller57540/storey-battery-card/main/images/charge.gif", "softwareVersion": "17.5.4"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Storey Battery Card", "description": "Home battery card for Home Assistant: a 3D Storey battery stack with live electric arcs (WebGL), dot-matrix panels, neon theme. HACS.", "codeRepository": "https://github.com/cerealkiller57540/storey-battery-card", "url": "https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/storey-battery-card.html", "author": {"@type": "Person", "name": "cerealkiller57540", "url": "https://github.com/cerealkiller57540"}, "dateModified": "2026-12-24", "keywords": "battery, custom-card, cyberpunk, dashboard, energy, hacs, home-assistant, home-battery, lovelace, neon, sunology, webgl", "image": "https://raw.githubusercontent.com/cerealkiller57540/storey-battery-card/main/images/charge.gif", "softwareVersion": "17.6.4"}</script>
 <link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
 <nav class="crumbs"><a href="../index.html">Neon Cards for Home Assistant</a> › Dashboard cards</nav>
 <header class="page-head"><h1 class="banner"><img src="https://raw.githubusercontent.com/cerealkiller57540/storey-battery-card/main/images/logo.png" alt="Storey Battery Card"></h1>
 <p class="lead">Home battery card for Home Assistant: a 3D Storey battery stack with live electric arcs (WebGL), dot-matrix panels, neon theme. HACS.</p>
-<p class="facts"><a href="https://github.com/cerealkiller57540/storey-battery-card/releases/latest">v17.5.4</a> · Home Assistant 2024.1+</p>
+<p class="facts"><a href="https://github.com/cerealkiller57540/storey-battery-card/releases/latest">v17.6.4</a> · Home Assistant 2024.1+</p>
 <div class="actions"><a class="btn" href="https://github.com/cerealkiller57540/storey-battery-card">View on GitHub</a><a class="my-badge" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=cerealkiller57540&amp;repository=storey-battery-card&amp;category=plugin"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open Marketplace repository on My Home Assistant"></a></div></header>
 <p class="intro">Built for a Sunology STOREY home battery, and usable with any battery that exposes a charge level and a power sensor. The stack shows at a glance whether the battery is charging or discharging, and how hard: the arcs between modules change colour and direction with the power flow. Pick it if you want your battery&#x27;s state readable in one look rather than in two separate gauges.</p>
 <main class="markdown-body">
@@ -26,11 +26,11 @@
 <p><strong>A home-battery card for Home Assistant: a 3D battery stack whose joints crackle with electricity, rendered in WebGL.</strong></p>
 
 
-<a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/storey-battery-card/main/images/charge.gif"><img src="https://raw.githubusercontent.com/cerealkiller57540/storey-battery-card/main/images/charge.gif" alt="Storey Battery Card while charging: electric arcs run along the module joints" width="448" data-animated-image="" style="max-width: 100%;" loading="lazy"></a>
+<a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/storey-battery-card/main/images/charge.gif"><img src="https://raw.githubusercontent.com/cerealkiller57540/storey-battery-card/main/images/charge.gif" alt="Storey Battery Card while charging: electric arcs run along the module joints, Heva the cat on the top screen" width="448" data-animated-image="" style="max-width: 100%;" loading="lazy"></a>
 </div>
 <p>The stack is drawn from the real footprint of a Sunology STOREY battery, from 1 to 4 modules. The joints between modules carry a live electric arc (yellow when charging, blue when discharging; cyan and magenta in Neo Tokyo mode), with sparks, a crackling filament, and a trace that runs in the direction of the power flow. The dot-matrix panels show the state of charge, the power and the direction.</p>
 <p>It works with <strong>any</strong> home battery that exposes a state-of-charge sensor and a power sensor. The look is Storey's; the data can come from anywhere.</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/storey-battery-card/main/images/discharge.webp"><img src="https://raw.githubusercontent.com/cerealkiller57540/storey-battery-card/main/images/discharge.webp" alt="Storey Battery Card while discharging" width="400" style="max-width: 100%;" loading="lazy"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/storey-battery-card/main/images/discharge.webp"><img src="https://raw.githubusercontent.com/cerealkiller57540/storey-battery-card/main/images/discharge.webp" alt="Storey Battery Card while discharging, Hulk the cat on the top screen" width="400" style="max-width: 100%;" loading="lazy"></a></p>
 <div class="markdown-heading"><h2 class="heading-element">✨ Features</h2><span id="-features"></span></div>
 <ul>
 <li><code>storey-battery-card-gl</code>: electric joints rendered by a WebGL shader.</li>
@@ -193,7 +193,13 @@ header:
 <td><code>glitch_cat</code> / <code>glitch_color</code></td>
 <td>bool / colour</td>
 <td><code>true</code> / accent</td>
-<td>A small glitching cat hides in the card</td>
+<td>Shows a small pixel-art cat on the top screen, and sets its colour</td>
+</tr>
+<tr>
+<td><code>mascot</code></td>
+<td><code>random</code> / <code>heva</code> / <code>hulk</code></td>
+<td><code>random</code></td>
+<td>Which cat: Heva or Hulk, the author's own cats. <code>random</code> picks one per card</td>
 </tr>
 <tr>
 <td><code>panel_anim</code></td>
@@ -211,7 +217,7 @@ header:
 <td><code>header</code></td>
 <td>object</td>
 <td>—</td>
-<td><code>title</code>, <code>icon</code>, <code>color</code>, <code>font</code>, <code>title_size</code>, <code>icon_size</code>, <code>glow</code>, <code>glow_color</code>, <code>glow_size</code>, <code>gradient</code>, <code>gradient_from</code>, <code>gradient_to</code>, <code>letter_spacing</code>, <code>font_weight</code></td>
+<td><code>title</code>, <code>icon</code>, <code>color</code>, <code>font</code>, <code>title_size</code>, <code>icon_size</code>, <code>glow</code>, <code>glow_color</code>, <code>glow_size</code>, <code>icon_glow_size</code>, <code>icon_glow_color</code>, <code>gradient</code>, <code>gradient_from</code>, <code>gradient_to</code>, <code>letter_spacing</code>, <code>font_weight</code></td>
 </tr>
 </tbody>
 </table>
@@ -245,5 +251,5 @@ header:
 <div class="markdown-heading"><h2 class="heading-element">📄 License</h2><span id="-license"></span></div>
 <p><a href="https://github.com/cerealkiller57540/storey-battery-card/tree/main/LICENSE">MIT License</a></p>
 </main>
-<footer>Source and issues: <a href="https://github.com/cerealkiller57540/storey-battery-card">cerealkiller57540/storey-battery-card</a> · Updated 2026-12-05 · <a href="../index.html">All projects</a> · <a href="../compatibility.html">Compatibility</a></footer>
+<footer>Source and issues: <a href="https://github.com/cerealkiller57540/storey-battery-card">cerealkiller57540/storey-battery-card</a> · Updated 2026-12-24 · <a href="../index.html">All projects</a> · <a href="../compatibility.html">Compatibility</a></footer>
 </div></body></html>

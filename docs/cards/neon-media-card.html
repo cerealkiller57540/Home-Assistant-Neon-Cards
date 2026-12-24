@@ -12,12 +12,12 @@
 <meta property="og:image" content="https://raw.githubusercontent.com/cerealkiller57540/neon-media-card/main/images/home.png">
 <meta name="twitter:image" content="https://raw.githubusercontent.com/cerealkiller57540/neon-media-card/main/images/home.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Neon Media Card", "description": "Neon music player card for Home Assistant: your local music library, DLNA and Spotify behind a car-stereo faceplate, with a 10-band equalizer, live spectrum and shared playlists. HACS.", "codeRepository": "https://github.com/cerealkiller57540/neon-media-card", "url": "https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-media-card.html", "author": {"@type": "Person", "name": "cerealkiller57540", "url": "https://github.com/cerealkiller57540"}, "dateModified": "2026-12-05", "keywords": "audio-player, custom-card, dashboard, dlna, equalizer, hacs, home-assistant, lovelace, media-player, music, music-player, neon, sonos, spotify, webgl", "image": "https://raw.githubusercontent.com/cerealkiller57540/neon-media-card/main/images/home.png", "softwareVersion": "0.19.2"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Neon Media Card", "description": "Neon music player card for Home Assistant: your local music library, DLNA and Spotify behind a car-stereo faceplate, with a 10-band equalizer, live spectrum and shared playlists. HACS.", "codeRepository": "https://github.com/cerealkiller57540/neon-media-card", "url": "https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/neon-media-card.html", "author": {"@type": "Person", "name": "cerealkiller57540", "url": "https://github.com/cerealkiller57540"}, "dateModified": "2026-12-24", "keywords": "audio-player, custom-card, dashboard, dlna, equalizer, hacs, home-assistant, lovelace, media-player, music, music-player, neon, sonos, spotify, webgl", "image": "https://raw.githubusercontent.com/cerealkiller57540/neon-media-card/main/images/home.png", "softwareVersion": "0.24.1"}</script>
 <link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
 <nav class="crumbs"><a href="../index.html">Neon Cards for Home Assistant</a> › Dashboard cards</nav>
 <header class="page-head"><h1>Neon Media Card</h1>
 <p class="lead">Neon music player card for Home Assistant: your local music library, DLNA and Spotify behind a car-stereo faceplate, with a 10-band equalizer, live spectrum and shared playlists. HACS.</p>
-<p class="facts"><a href="https://github.com/cerealkiller57540/neon-media-card/releases/latest">v0.19.2</a> · Home Assistant 2024.1+</p>
+<p class="facts"><a href="https://github.com/cerealkiller57540/neon-media-card/releases/latest">v0.24.1</a> · Home Assistant 2024.1+</p>
 <div class="actions"><a class="btn" href="https://github.com/cerealkiller57540/neon-media-card">View on GitHub</a><a class="my-badge" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=cerealkiller57540&amp;repository=neon-media-card&amp;category=plugin"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open Marketplace repository on My Home Assistant"></a></div></header>
 <p class="intro">A music player for your Home Assistant dashboard, built like a double-DIN car stereo. It plays your local music library from the /media folder, a DLNA server and Spotify from one card, right in the browser, so the 10-band equalizer, the live spectrum and the crossfade work on the real sound. Search tens of thousands of tracks, keep playlists shared by every device, and hand playback to Sonos or any media_player when you want it on a speaker. Pick it for a wall tablet or a kitchen screen that should play music without opening another app.</p>
 <main class="markdown-body">
@@ -41,6 +41,10 @@
   <a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/neon-media-card/main/images/visualizer.webp"><img src="https://raw.githubusercontent.com/cerealkiller57540/neon-media-card/main/images/visualizer.webp" alt="The visualizer inside the card screen: a neon corridor whose buildings are the spectrum bands, with the cover glowing in the middle" width="720" style="max-width: 100%;" loading="lazy"></a>
   <br><em>Tap the cover: the visualizer opens inside the screen, and the ⛶ button takes it full screen.</em>
 </p>
+<p>
+  <a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/cerealkiller57540/neon-media-card/main/images/headlines.png"><img src="https://raw.githubusercontent.com/cerealkiller57540/neon-media-card/main/images/headlines.png" alt="Sleeping screen showing a NASA headline over the dimmed photo of the Curiosity rover" width="720" style="max-width: 100%;" loading="lazy"></a>
+  <br><em>Screen asleep: the headlines of your RSS feed take turns, each with its photo. Here, the NASA feed.</em>
+</p>
 <p><em>The screenshots show the French interface. The card follows your Home Assistant language: French or English.</em></p>
 <div class="markdown-heading"><h2 class="heading-element">✨ Features</h2><span id="-features"></span></div>
 <ul>
@@ -56,6 +60,7 @@
 <li><strong>Four faceplates</strong> (graphite, anthracite, silver, black), ten colour palettes or your Home Assistant theme colours, two blended hues, glow, glass and text size.</li>
 <li><strong>Living screen</strong>: the aurora follows the bass of the music played in the browser, the screen collapses like a CRT tube on power off, the volume knob turns with its ring, covers cross-fade, and a live radio stream gets a sweeping progress bar. Everything calms down with the system's reduced-motion setting.</li>
 <li><strong>Visualizer</strong>: a tap on the cover opens a neon corridor inside the screen. Its buildings are the spectrum bands (bass in front, treble at the far end), streams of particles on the ground speed up on the bass, and the cover glows in the middle with the track title. The ⛶ button takes it full screen; a tap or Escape closes it. It needs WebGL2 (without it, the cover is simply enlarged). The real spectrum drives it for music played in the browser; Spotify and speakers get a calm drift, never a fake beat.</li>
+<li><strong>Headlines on the sleeping screen</strong>: give the card an RSS feed and the latest titles take turns with their photos in place of the dim clock. Click one to read the article.</li>
 <li><strong>Per-device settings</strong>: the Settings page stores its choices in the browser, so the wall tablet and the phone can each have their own look over the same card.</li>
 <li><strong>Hardware media keys</strong> and the lock-screen controls (Media Session).</li>
 <li><strong>Visual editor</strong>, with no YAML needed. English and French.</li>
@@ -196,6 +201,12 @@ outputs:                                     # optional: players offered on the 
 <td>Background aurora (0–1.5)</td>
 </tr>
 <tr>
+<td><code>fond</code></td>
+<td>number</td>
+<td><code>0.75</code></td>
+<td>Now-playing backdrop: the current cover, blurred, behind the title area (<code>0</code> = off, up to <code>1</code>)</td>
+</tr>
+<tr>
 <td><code>text</code></td>
 <td>number</td>
 <td><code>1.0</code></td>
@@ -212,6 +223,60 @@ outputs:                                     # optional: players offered on the 
 <td>number</td>
 <td><code>4</code></td>
 <td>Crossfade between tracks, in seconds (<code>0</code> = cut)</td>
+</tr>
+<tr>
+<td><code>sleep_after</code></td>
+<td>number</td>
+<td><code>5</code></td>
+<td>Minutes without playback or gesture before the screen falls asleep: the visuals stop and a dim clock stays (<code>0</code> = never). Any touch, key or wheel wakes it, and starting playback wakes it too</td>
+</tr>
+<tr>
+<td><code>news_url</code></td>
+<td>string</td>
+<td></td>
+<td>Address of an RSS or Atom feed. While the screen is asleep, its headlines replace the clock, with the article photo behind them. Needs <code>neon_media_news.py</code> (see below); without it, or if the feed cannot be read, the clock stays. Clicking a headline opens the article; a click anywhere else, or a key, wakes the screen, and a passing mouse does not</td>
+</tr>
+<tr>
+<td><code>news_photo</code></td>
+<td>number</td>
+<td><code>45</code></td>
+<td>Photo brightness, in % (0 to 100)</td>
+</tr>
+<tr>
+<td><code>news_veil</code></td>
+<td>number</td>
+<td><code>80</code></td>
+<td>Dark veil under the text, in % (0 to 100)</td>
+</tr>
+<tr>
+<td><code>news_blur</code></td>
+<td>number</td>
+<td><code>0</code></td>
+<td>Photo blur (0 to 3)</td>
+</tr>
+<tr>
+<td><code>news_size</code></td>
+<td>number</td>
+<td><code>3.2</code></td>
+<td>Headline size (2 to 7)</td>
+</tr>
+<tr>
+<td><code>news_text</code></td>
+<td>number</td>
+<td><code>85</code></td>
+<td>Text brightness, in % (20 to 100)</td>
+</tr>
+<tr>
+<td><code>news_every</code></td>
+<td>number</td>
+<td><code>25</code></td>
+<td>Seconds per headline (5 to 120)</td>
+</tr>
+<tr>
+<td><code>news_fade</code></td>
+<td>number</td>
+<td><code>1.2</code></td>
+<td>Fade between two headlines, in seconds (0 to 4)</td>
 </tr>
 <tr>
 <td><code>visu_open</code></td>
@@ -251,9 +316,9 @@ outputs:                                     # optional: players offered on the 
 </tr>
 </tbody>
 </table>
-<p>Everything on the <strong>Settings</strong> page of the card (faceplate, font, palette, hues, glow, glass, text size, tile folding, crossfade) can also be changed there, on each device. Those choices win over the card configuration on that device; each one has a reset button.</p>
+<p>Everything on the <strong>Settings</strong> page of the card (faceplate, font, palette, hues, glow, glass, text size, cover backdrop, tile folding, screen sleep, RSS feed, crossfade) can also be changed there, on each device. Those choices win over the card configuration on that device; each one has a reset button.</p>
 <div class="markdown-heading"><h2 class="heading-element">🧩 Optional server-side helpers (pyscript)</h2><span id="-optional-server-side-helpers-pyscript"></span></div>
-<p>The card works on its own. Three <a href="https://github.com/custom-components/pyscript">pyscript</a> services, in the <a href="https://github.com/cerealkiller57540/neon-media-card/tree/main/pyscript/"><code>pyscript/</code></a> folder, add what a browser cannot do alone. Copy the ones you want to <code>config/pyscript/</code>; the card detects each service and simply skips it when it is missing.</p>
+<p>The card works on its own. Four <a href="https://github.com/custom-components/pyscript">pyscript</a> services, in the <a href="https://github.com/cerealkiller57540/neon-media-card/tree/main/pyscript/"><code>pyscript/</code></a> folder, add what a browser cannot do alone. Copy the ones you want to <code>config/pyscript/</code>; the card detects each service and simply skips it when it is missing.</p>
 <table>
 <thead>
 <tr>
@@ -277,6 +342,11 @@ outputs:                                     # optional: players offered on the 
 <td><code>neon_media_cover.py</code></td>
 <td><code>pyscript.neon_media_cover</code></td>
 <td>Last-resort cover art from Discogs, for tracks with no embedded or folder image. It needs the <a href="https://www.home-assistant.io/integrations/discogs/" rel="nofollow">Discogs integration</a> and uses its token, server-side only; without it, the script does nothing and the card keeps its default cover. Results are cached in <code>config/neon_media_covers.json</code>.</td>
+</tr>
+<tr>
+<td><code>neon_media_news.py</code></td>
+<td><code>pyscript.neon_media_news</code></td>
+<td>Reads the RSS or Atom feed set in <code>news_url</code>, which a browser is not allowed to fetch from another site, and returns its 10 latest articles. Each feed is read at most once every 15 minutes. The photos are loaded by the browser, straight from the news site.</td>
 </tr>
 </tbody>
 </table>
@@ -316,5 +386,5 @@ outputs:                                     # optional: players offered on the 
 <div class="markdown-heading"><h2 class="heading-element">📄 License</h2><span id="-license"></span></div>
 <p><a href="https://github.com/cerealkiller57540/neon-media-card/tree/main/LICENSE">MIT License</a></p>
 </main>
-<footer>Source and issues: <a href="https://github.com/cerealkiller57540/neon-media-card">cerealkiller57540/neon-media-card</a> · Updated 2026-12-05 · <a href="../index.html">All projects</a> · <a href="../compatibility.html">Compatibility</a></footer>
+<footer>Source and issues: <a href="https://github.com/cerealkiller57540/neon-media-card">cerealkiller57540/neon-media-card</a> · Updated 2026-12-24 · <a href="../index.html">All projects</a> · <a href="../compatibility.html">Compatibility</a></footer>
 </div></body></html>

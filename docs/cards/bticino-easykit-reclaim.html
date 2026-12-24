@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://raw.githubusercontent.com/cerealkiller57540/bticino-easykit-reclaim/main/docs/ha-device.png">
 <meta name="twitter:image" content="https://raw.githubusercontent.com/cerealkiller57540/bticino-easykit-reclaim/main/docs/ha-device.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "BTicino EasyKit Reclaim", "description": "Reclaiming a BTicino/Legrand EasyKit door station on the LAN, no cloud: recover the TLS client identity, beat the static-ECDH cipher wall (mbedTLS 3.6.x), register over SIP-TLS locally, get the ring and an on-ring photo into Home Assistant, and open the gate/lock/light with a local SIP MESSAGE. Proven in production.", "codeRepository": "https://github.com/cerealkiller57540/bticino-easykit-reclaim", "url": "https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/bticino-easykit-reclaim.html", "author": {"@type": "Person", "name": "cerealkiller57540", "url": "https://github.com/cerealkiller57540"}, "dateModified": "2026-11-11", "keywords": "android, bticino, door-entry, doorbell, easykit, frida, home-assistant, home-automation, intercom, legrand, local-control, mbedtls, mutual-tls, pjsip, planned-obsolescence, reverse-engineering, right-to-repair, sip, tls, video-doorbell", "image": "https://raw.githubusercontent.com/cerealkiller57540/bticino-easykit-reclaim/main/docs/ha-device.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "BTicino EasyKit Reclaim", "description": "Reclaiming a BTicino/Legrand EasyKit door station on the LAN, no cloud: recover the TLS client identity, beat the static-ECDH cipher wall (mbedTLS 3.6.x), register over SIP-TLS locally, get the ring and an on-ring photo into Home Assistant, and open the gate/lock/light with a local SIP MESSAGE. Proven in production.", "codeRepository": "https://github.com/cerealkiller57540/bticino-easykit-reclaim", "url": "https://cerealkiller57540.github.io/Home-Assistant-Neon-Cards/cards/bticino-easykit-reclaim.html", "author": {"@type": "Person", "name": "cerealkiller57540", "url": "https://github.com/cerealkiller57540"}, "dateModified": "2026-12-22", "keywords": "android, bticino, door-entry, doorbell, easykit, frida, home-assistant, home-automation, intercom, legrand, local-control, mbedtls, mutual-tls, pjsip, planned-obsolescence, reverse-engineering, right-to-repair, sip, tls, video-doorbell", "image": "https://raw.githubusercontent.com/cerealkiller57540/bticino-easykit-reclaim/main/docs/ha-device.png"}</script>
 <link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
 <nav class="crumbs"><a href="../index.html">Neon Cards for Home Assistant</a> › Interoperability & reverse engineering</nav>
 <header class="page-head"><h1>BTicino EasyKit Reclaim</h1>
@@ -249,9 +249,9 @@ order:</p>
 inherently interactive (a running emulator, a pairing flow you click through), so anyone promising a
 one-click AIO for <em>that</em> step is hand-waving. Everything on either side of it is scripted.</p>
 <p>Past the <code>REGISTER</code>, the always-on client lives in <a href="https://github.com/cerealkiller57540/bticino-easykit-reclaim/tree/main/service/"><code>service/</code></a> and needs the video build
-of pjsua with the patch in <a href="https://github.com/cerealkiller57540/bticino-easykit-reclaim/tree/main/pjsua-patch/"><code>pjsua-patch/</code></a>. That build uses a newer pjproject
-revision than the <code>2.17</code> tag <code>00-setup-toolchain.sh</code> checks out. The base commit and the extra
-build settings are in <a href="https://github.com/cerealkiller57540/bticino-easykit-reclaim/blob/main/pjsua-patch/README.md"><code>pjsua-patch/README.md</code></a>.</p>
+of pjsua with the patch in <a href="https://github.com/cerealkiller57540/bticino-easykit-reclaim/tree/main/pjsua-patch/"><code>pjsua-patch/</code></a>. That build uses the
+pjproject <code>2.18</code> tag, not the <code>2.17</code> one <code>00-setup-toolchain.sh</code> checks out. The base revision and
+the extra build settings are in <a href="https://github.com/cerealkiller57540/bticino-easykit-reclaim/blob/main/pjsua-patch/README.md"><code>pjsua-patch/README.md</code></a>.</p>
 <hr>
 <div class="markdown-heading"><h2 class="heading-element">The short version</h2><span id="the-short-version"></span></div>
 <p>A BTicino/Legrand EasyKit door station is, under the vendor skin, a SIP endpoint protected by
@@ -629,6 +629,19 @@ yourself before trusting any timing:</p>
 <p>If <code>avg_frame_rate</code> and the header <code>r_frame_rate</code> disagree, believe <code>nb_frames</code> and index from
 there. A short fallback — <code>-sseof -0.5</code> for the last frame — covers rings so brief the stream is
 cut before frame 10 exists.</p>
+<div class="markdown-heading"><h3 class="heading-element">Don't wait for the end of the call</h3><span id="dont-wait-for-the-end-of-the-call"></span></div>
+<p>The obvious design extracts the photo once pjsua closes the AVI, which means the end of the ring: up
+to 30 s after the button press, with the visitor possibly gone by the time the notification lands.
+The file doesn't have to be finished, though. The client reads the start of the <strong>growing</strong> AVI and
+pipes it into <code>ffmpeg</code>, which returns frame 10 as soon as it is on disk:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="head -c 6000000 ring.avi | ffmpeg -f avi -i pipe:0 -vf &quot;select=&#x27;eq(n,10)&#x27;&quot; -frames:v 1 -q:v 2 out.jpg"><pre>head -c 6000000 ring.avi <span class="pl-k">|</span> ffmpeg -f avi -i pipe:0 -vf <span class="pl-s"><span class="pl-pds">"</span>select='eq(n,10)'<span class="pl-pds">"</span></span> -frames:v 1 -q:v 2 out.jpg</pre></div>
+<p>For this door station's 400×288 raw video, frame 10 sits within the first 2 MB or so. On the bench,
+with a second pjsua playing the door, the photo came out 2–3 s after the ring. At the real door,
+expect at least the ~4 s frame 10 takes to arrive; that hasn't been timed yet. If the early
+extraction fails, the finished AVI still gives the photo at the end of the call.</p>
+<p>The picture size matters too. pjsua's AVI recorder is hard-coded to 320×240 while this panel sends
+400×288, so the photo was scaled down and distorted. The <a href="https://github.com/cerealkiller57540/bticino-easykit-reclaim/tree/main/pjsua-patch/">patch</a> records at the native
+size.</p>
 <div class="markdown-heading"><h3 class="heading-element">Wiring it into Home Assistant over MQTT</h3><span id="wiring-it-into-home-assistant-over-mqtt"></span></div>
 <p>Decode the chosen frame to JPEG in a worker thread (a small bounded queue is enough — rings are
 rare and short), then hand everything to Home Assistant <strong>over MQTT</strong> — no custom integration, no
@@ -758,13 +771,59 @@ companion service tails it, pipes it into <code>ffmpeg</code>, and republishes i
 <code>ffmpeg</code> encodes it to AAC next to the video. You hear the entrance, not just see it.</li>
 <li><strong>The door hangs up after about a minute.</strong> An outgoing call to the door station is cut by the
 device itself after ~63 s (measured, repeatable). That's the device's limit, not a bug to fix;
-the HA switch simply follows the real end of the call.</li>
+the HA switch simply follows the real end of the call. The client also has its own cap (180 s) in
+case the end of the call is ever missed.</li>
+<li><strong>Ride out short network gaps.</strong> The companion waits 10 s without new data before it stops, or
+about one second if a newer call has started recording. It also kills an <code>ffmpeg</code> that stops accepting
+data for 8 s. Otherwise the companion would block forever on a write and miss every later call.</li>
 <li><strong>A dashboard card that only exists during the call.</strong> Outside a call the stream does not
 exist, so any card that keeps polling it fills the HA log with 404 / timeout / EOF errors. A
 card with a <code>visibility</code> condition on the live switch is <em>removed from the page</em> while hidden,
 so it makes no requests at all. That's cleaner than filtering the log, which would also hide a
-real failure.</li>
+real failure. (It isn't the whole story, though: see the orphan stream below.)</li>
 </ul>
+<div class="markdown-heading"><h3 class="heading-element">Gotcha — protect the relay with the firewall, not an RTSP password</h3><span id="gotcha--protect-the-relay-with-the-firewall-not-an-rtsp-password"></span></div>
+<p>The first version put a username and password on go2rtc's RTSP server, and the <code>generic</code> camera
+carried them. That looks safer but isn't: HA's <code>ffmpeg</code> sends them as <strong>Basic auth, in clear</strong>, on
+every connection. An IDS watching the LAN flagged it within minutes
+(<code>ET INFO Outgoing Basic Auth Base64 HTTP Password detected unencrypted</code>), so anyone able to sniff
+the LAN could read the password.</p>
+<p>What actually protects the stream is the host firewall: the RTSP port accepts connections from the
+Home Assistant host only, and the publisher runs on the relay host itself.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="# nftables, input chain of the relay host (policy drop)
+iif &quot;lo&quot; accept
+ip saddr &lt;home-assistant-ip&gt; tcp dport 8554 accept"><pre lang="text" class="notranslate"><code># nftables, input chain of the relay host (policy drop)
+iif "lo" accept
+ip saddr &lt;home-assistant-ip&gt; tcp dport 8554 accept
+</code></pre></div>
+<p>go2rtc lets <code>127.0.0.1</code> through without credentials anyway, so the companion service never needed
+them. With the password gone from both go2rtc and the HA camera, there is nothing secret on the
+wire and the IDS stays quiet.</p>
+<div class="markdown-heading"><h3 class="heading-element">Testing the camera without calling the door</h3><span id="testing-the-camera-without-calling-the-door"></span></div>
+<p>HA's options dialog for a <code>generic</code> camera <strong>tests the stream before saving</strong>. Outside a call the
+stream doesn't exist, so any change to the camera (removing the password, for instance) is refused.
+Calling the door station just to edit a setting is overkill. Publish a test pattern to the same
+relay path instead, from the relay host:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="timeout 180 ffmpeg -nostdin -re -f lavfi -i testsrc=size=640x360:rate=10 \
+  -c:v libx264 -preset ultrafast -tune zerolatency -g 10 -pix_fmt yuv420p \
+  -rtsp_transport tcp -f rtsp rtsp://127.0.0.1:8554/portier"><pre lang="text" class="notranslate"><code>timeout 180 ffmpeg -nostdin -re -f lavfi -i testsrc=size=640x360:rate=10 \
+  -c:v libx264 -preset ultrafast -tune zerolatency -g 10 -pix_fmt yuv420p \
+  -rtsp_transport tcp -f rtsp rtsp://127.0.0.1:8554/portier
+</code></pre></div>
+<p>Keep <code>-g 10</code>. With x264's default keyframe interval the first keyframe arrives after ~25 s, and HA's
+HLS output waits for it, which looks like a hang. While the pattern runs, the camera can be saved,
+and <code>/api/camera_proxy/&lt;camera entity&gt;</code> returns a frame of the pattern. That proves the whole HA
+chain without a ring.</p>
+<div class="markdown-heading"><h3 class="heading-element">Gotcha — an orphan stream that retries forever</h3><span id="gotcha--an-orphan-stream-that-retries-forever"></span></div>
+<p>Once <em>something</em> has opened the camera while the relay has no stream, HA's <code>stream</code> worker keeps
+retrying. go2rtc answers each attempt with <code>streams: unknown error</code>, and the retry delay grows to
+about 19 minutes but never stops. It was measured running for 18 hours, until a restart of Home
+Assistant ended it.</p>
+<p>The card is hidden outside a call, so it isn't the usual trigger. The trigger that time is not
+identified: there was no live call and no ring, and no script touched the camera at that minute.
+This is still open.
+The loop is noise rather than a risk, now that there's no password left to leak, but it is worth
+knowing about before reading a 404 in the log as a broken relay.</p>
 <div class="markdown-heading"><h3 class="heading-element">Gotcha — mixed timestamps make HA drop the video</h3><span id="gotcha--mixed-timestamps-make-ha-drop-the-video"></span></div>
 <p>The input is a pipe fed in bursts, so the video is stamped with <code>-use_wallclock_as_timestamps 1</code>.
 The first audio attempt used <code>aresample=async=1:first_pts=0</code>, which restarts the <strong>audio</strong> clock
@@ -795,13 +854,19 @@ call: accept the <code>INVITE</code> instead of just recording the early-media, 
 record whatever the visitor says, then hang up and ship the recording out (e.g. as a voice message).
 The call-control side of this — answer, play an announcement, record a separate file per call,
 hang up — is the same <code>pjsua</code> client used throughout this project, just driven a step further than
-the record-only path in §9.</p>
+the record-only path in §9. It picks up after 10 s (<code>REP_ANSWER_S</code>). Anyone slower than that on the
+indoor unit loses the race, so tune it.</p>
 <p>This is <strong>proven</strong>: a real test at the door, visitor speaking, audio both ways confirmed clean
 (no packet loss on either leg), announcement played correctly, the recorded message captured and
 delivered — all on one call, end to end. What's still rough:</p>
 <ul>
 <li><strong>No transcription</strong> — the message ships as audio, by design, not because speech-to-text would
 be hard to bolt on. Doing that well is future work.</li>
+<li><strong>Finding the call's audio port.</strong> pjsua's <code>cl</code> command lists the conference ports, and the first
+version took "the slot that wasn't there when idle" as the call. pjsua also opens a port for the
+AVI writer (<code>aviw</code>) and reuses freed slot numbers, so sometimes the greeting went into the video
+file: the visitor heard nothing and the message was empty. The call's port is the one whose name
+is the SIP URI. Match on that.</li>
 <li><strong>Audio levels and filtering</strong> are still being tuned call to call; the announcement and the
 recording both needed hand-tuned gain/EQ to sound right, and that tuning isn't finished.</li>
 <li><strong>Gating on presence</strong> (only answer when nobody is home) is currently automation glue outside
@@ -823,6 +888,11 @@ state lock, so a frozen client really is restarted.</li>
 instead of crashing when the broker comes up after it.</li>
 <li><strong>No ghost calls.</strong> Call records are timestamped, and stale ones are purged before a new live
 view starts.</li>
+<li><strong>Everything is tied to a call id.</strong> Rings, their photo and their outcome follow pjsua's call id
+rather than "the last call", and each live view has its own number, so a late timer can't hang up
+the next call.</li>
+<li><strong>Every ring gets an outcome.</strong> A ring can end without a <code>CANCEL</code> (a <code>BYE</code>, a lost connection).
+The outcome is published anyway, once.</li>
 </ul>
 <div class="markdown-heading"><h3 class="heading-element">Smaller remaining items</h3><span id="smaller-remaining-items"></span></div>
 <ul>
@@ -852,5 +922,5 @@ have the other generation.</p>
 the <a href="https://github.com/cerealkiller57540/bticino-easykit-reclaim/tree/main/LICENSE">MIT License</a>. The patch in <a href="https://github.com/cerealkiller57540/bticino-easykit-reclaim/tree/main/pjsua-patch/"><code>pjsua-patch/</code></a> is a derivative of
 pjproject and is released under pjproject's license, GPL-2.0-or-later.</p>
 </main>
-<footer>Source and issues: <a href="https://github.com/cerealkiller57540/bticino-easykit-reclaim">cerealkiller57540/bticino-easykit-reclaim</a> · Updated 2026-11-11 · <a href="../index.html">All projects</a> · <a href="../compatibility.html">Compatibility</a></footer>
+<footer>Source and issues: <a href="https://github.com/cerealkiller57540/bticino-easykit-reclaim">cerealkiller57540/bticino-easykit-reclaim</a> · Updated 2026-12-22 · <a href="../index.html">All projects</a> · <a href="../compatibility.html">Compatibility</a></footer>
 </div></body></html>
